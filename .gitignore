@@ -1,0 +1,8 @@
+build/
+*.elf
+*.hex
+*.bin
+*.map
+__pycache__/
+*.pyc
+*.csv
