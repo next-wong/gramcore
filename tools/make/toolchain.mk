@@ -9,3 +9,6 @@ SDK_ROOT := $(abspath $(SDK_ROOT))
 LDSCRIPT ?= $(firstword $(wildcard $(SDK_ROOT)/.ld $(SDK_ROOT)/Link.ld \
                                    $(SDK_ROOT)/link.ld $(SDK_ROOT)/Core/Link.ld))
 
+BUILD_DIR ?= $(TOP)/build
+TARGET := $(BUILD_DIR)/gramcore
+WCHISP ?= wchisp
