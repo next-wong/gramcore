@@ -4,3 +4,8 @@ CC := $(TOOL_PREFIX)gcc
 OBJCOPY := $(TOOL_PREFIX)objcopy
 SIZE := $(TOOL_PREFIX)size
 
+SDK_ROOT ?= $(TOP)/../ch32v103_sdk
+SDK_ROOT := $(abspath $(SDK_ROOT))
+LDSCRIPT ?= $(firstword $(wildcard $(SDK_ROOT)/.ld $(SDK_ROOT)/Link.ld \
+                                   $(SDK_ROOT)/link.ld $(SDK_ROOT)/Core/Link.ld))
+
