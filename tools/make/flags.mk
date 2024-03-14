@@ -15,3 +15,8 @@ MCU_FLAGS := -march=rv32imac -mabi=ilp32 -msmall-data-limit=8 -mno-save-restore 
 CFLAGS := $(MCU_FLAGS) -Os -std=gnu99 -Wall -Wextra -Wno-unused-parameter $(INCLUDES)
 ASFLAGS := $(MCU_FLAGS) $(INCLUDES) -x assembler-with-cpp
 
+LDFLAGS := $(MCU_FLAGS) -T $(LDSCRIPT) -nostartfiles -Wl,--gc-sections \
+           -Wl,-Map,$(TARGET).map --specs=nano.specs --specs=nosys.specs
+
+APP_SOURCES := $(wildcard $(addsuffix /*.c,$(addprefix $(TOP)/,$(MODULES))))
+
