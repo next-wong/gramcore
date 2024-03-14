@@ -9,3 +9,9 @@ ifeq ($(wildcard $(SDK_ROOT)/Core/ch32v10x.h),)
 $(warning $(SDK_ROOT)/Core/ch32v10x.h not found; set SDK_ROOT to the CH32V103 SDK root directory)
 endif
 
+MCU_FLAGS := -march=rv32imac -mabi=ilp32 -msmall-data-limit=8 -mno-save-restore \
+             -fsigned-char -ffunction-sections -fdata-sections -fno-common
+
+CFLAGS := $(MCU_FLAGS) -Os -std=gnu99 -Wall -Wextra -Wno-unused-parameter $(INCLUDES)
+ASFLAGS := $(MCU_FLAGS) $(INCLUDES) -x assembler-with-cpp
+
