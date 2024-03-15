@@ -20,3 +20,11 @@ LDFLAGS := $(MCU_FLAGS) -T $(LDSCRIPT) -nostartfiles -Wl,--gc-sections \
 
 APP_SOURCES := $(wildcard $(addsuffix /*.c,$(addprefix $(TOP)/,$(MODULES))))
 
+SDK_CORE_C := $(wildcard $(SDK_ROOT)/Core/*.c)
+SDK_PERIPH_C := $(wildcard $(SDK_ROOT)/Peripheral/src/*.c)
+SDK_STARTUP_S := $(wildcard $(SDK_ROOT)/Startup/*.S)
+SDK_DEBUG_C := $(wildcard $(SDK_ROOT)/Debug/*.c)
+SDK_SYSTEM_C := $(wildcard $(SDK_ROOT)/Core/system_ch32v10x.c) \
+                $(wildcard $(SDK_ROOT)/Startup/system_ch32v10x.c) \
+                $(wildcard $(SDK_ROOT)/User/system_ch32v10x.c)
+SDK_SOURCES := $(sort $(SDK_CORE_C) $(SDK_PERIPH_C) $(SDK_STARTUP_S) \
