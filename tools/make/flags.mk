@@ -28,3 +28,8 @@ SDK_SYSTEM_C := $(wildcard $(SDK_ROOT)/Core/system_ch32v10x.c) \
                 $(wildcard $(SDK_ROOT)/Startup/system_ch32v10x.c) \
                 $(wildcard $(SDK_ROOT)/User/system_ch32v10x.c)
 SDK_SOURCES := $(sort $(SDK_CORE_C) $(SDK_PERIPH_C) $(SDK_STARTUP_S) \
+                      $(SDK_DEBUG_C) $(SDK_SYSTEM_C))
+
+APP_OBJS := $(patsubst $(TOP)/%.c,$(BUILD_DIR)/obj/%.o,$(APP_SOURCES))
+SDK_OBJS := $(patsubst $(SDK_ROOT)/%.c,$(BUILD_DIR)/sdk/%.o,$(filter %.c,$(SDK_SOURCES))) \
+            $(patsubst $(SDK_ROOT)/%.S,$(BUILD_DIR)/sdk/%.o,$(filter %.S,$(SDK_SOURCES)))
