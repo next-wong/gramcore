@@ -14,3 +14,7 @@ $(BUILD_DIR)/sdk/%.o: $(SDK_ROOT)/%.S
 	@mkdir -p $(dir $@)
 	$(CC) $(ASFLAGS) -c $< -o $@
 
+$(TARGET).elf: $(APP_OBJS) $(SDK_OBJS)
+	@mkdir -p $(dir $@)
+	$(CC) $(LDFLAGS) -o $@ $(APP_OBJS) $(SDK_OBJS)
+
