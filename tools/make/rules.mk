@@ -18,3 +18,9 @@ $(TARGET).elf: $(APP_OBJS) $(SDK_OBJS)
 	@mkdir -p $(dir $@)
 	$(CC) $(LDFLAGS) -o $@ $(APP_OBJS) $(SDK_OBJS)
 
+$(TARGET).hex: $(TARGET).elf
+	$(OBJCOPY) -O ihex $< $@
+
+$(TARGET).bin: $(TARGET).elf
+	$(OBJCOPY) -O binary $< $@
+
