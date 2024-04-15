@@ -24,3 +24,8 @@ $(TARGET).hex: $(TARGET).elf
 $(TARGET).bin: $(TARGET).elf
 	$(OBJCOPY) -O binary $< $@
 
+size: $(TARGET).elf
+	$(SIZE) $<
+
+clean:
+	rm -rf $(BUILD_DIR)
