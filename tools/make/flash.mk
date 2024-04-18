@@ -9,3 +9,5 @@ erase:
 verify: $(TARGET).hex
 	$(WCHISP) verify $(TARGET).hex
 
+reset:
+	$(WCHISP) reset
