@@ -11,3 +11,9 @@
 #define PIN_OLED_SCL ((GcPin){GPIOA, GPIO_Pin_5})
 #define PIN_OLED_SDA ((GcPin){GPIOA, GPIO_Pin_7})
 
+// 4x4 matrix keypad: rows are open-drain outputs, columns are pulled-up inputs
+#define PIN_KEY_ROW_1 ((GcPin){GPIOB, GPIO_Pin_14})
+#define PIN_KEY_ROW_2 ((GcPin){GPIOB, GPIO_Pin_13})
+#define PIN_KEY_ROW_3 ((GcPin){GPIOB, GPIO_Pin_12})
+#define PIN_KEY_ROW_4 ((GcPin){GPIOB, GPIO_Pin_11})
+
