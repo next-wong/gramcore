@@ -17,3 +17,8 @@
 #define PIN_KEY_ROW_3 ((GcPin){GPIOB, GPIO_Pin_12})
 #define PIN_KEY_ROW_4 ((GcPin){GPIOB, GPIO_Pin_11})
 
+#define PIN_KEY_COL_1 ((GcPin){GPIOB, GPIO_Pin_15})
+#define PIN_KEY_COL_2 ((GcPin){GPIOA, GPIO_Pin_8})
+#define PIN_KEY_COL_3 ((GcPin){GPIOA, GPIO_Pin_9})
+#define PIN_KEY_COL_4 ((GcPin){GPIOA, GPIO_Pin_10})
+
