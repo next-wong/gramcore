@@ -28,3 +28,4 @@
 #define PIN_POWER_HOLD_B ((GcPin){GPIOB, GPIO_Pin_7})
 #define PIN_STATUS_LED ((GcPin){GPIOC, GPIO_Pin_13})
 
+#endif
