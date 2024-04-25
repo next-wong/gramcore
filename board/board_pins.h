@@ -22,3 +22,9 @@
 #define PIN_KEY_COL_3 ((GcPin){GPIOA, GPIO_Pin_9})
 #define PIN_KEY_COL_4 ((GcPin){GPIOA, GPIO_Pin_10})
 
+// Power management
+#define PIN_POWER_KEY ((GcPin){GPIOA, GPIO_Pin_0})
+#define PIN_POWER_HOLD_A ((GcPin){GPIOA, GPIO_Pin_14})
+#define PIN_POWER_HOLD_B ((GcPin){GPIOB, GPIO_Pin_7})
+#define PIN_STATUS_LED ((GcPin){GPIOC, GPIO_Pin_13})
+
