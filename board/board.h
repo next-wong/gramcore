@@ -9,3 +9,4 @@ void board_power_cut(void);
 void board_status_led_set(bool on);
 bool board_power_key_pressed(void);
 
+#endif
