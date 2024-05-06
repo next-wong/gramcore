@@ -8,3 +8,11 @@ void board_init(void) {
                              RCC_APB2Periph_GPIOB | RCC_APB2Periph_GPIOC,
                          ENABLE);
 
+  // PA14 is used as the power hold pin; release the SWD pin multiplexing first
+  GPIO_PinRemapConfig(GPIO_Remap_SWJ_Disable, ENABLE);
+
+  pin_configure(PIN_POWER_HOLD_A, GC_PIN_PUSH_PULL);
+  pin_write(PIN_POWER_HOLD_A, 1);
+  pin_configure(PIN_POWER_HOLD_B, GC_PIN_PUSH_PULL);
+  pin_write(PIN_POWER_HOLD_B, 1);
+
