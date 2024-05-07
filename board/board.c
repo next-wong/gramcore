@@ -16,3 +16,8 @@ void board_init(void) {
   pin_configure(PIN_POWER_HOLD_B, GC_PIN_PUSH_PULL);
   pin_write(PIN_POWER_HOLD_B, 1);
 
+  pin_configure(PIN_POWER_KEY, GC_PIN_PULLDOWN_INPUT);
+  pin_configure(PIN_STATUS_LED, GC_PIN_PUSH_PULL);
+  pin_write(PIN_STATUS_LED, 0);
+}
+
