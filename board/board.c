@@ -21,3 +21,9 @@ void board_init(void) {
   pin_write(PIN_STATUS_LED, 0);
 }
 
+void board_power_cut(void) {
+  pin_write(PIN_POWER_HOLD_A, 0);
+  pin_write(PIN_POWER_HOLD_B, 0);
+  pin_write(PIN_STATUS_LED, 0);
+}
+
