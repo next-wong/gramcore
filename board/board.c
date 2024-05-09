@@ -31,3 +31,6 @@ void board_status_led_set(bool on) {
   pin_write(PIN_STATUS_LED, on ? 1 : 0);
 }
 
+bool board_power_key_pressed(void) {
+  return pin_read(PIN_POWER_KEY) != 0;
+}
