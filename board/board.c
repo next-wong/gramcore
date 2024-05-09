@@ -27,3 +27,7 @@ void board_power_cut(void) {
   pin_write(PIN_STATUS_LED, 0);
 }
 
+void board_status_led_set(bool on) {
+  pin_write(PIN_STATUS_LED, on ? 1 : 0);
+}
+
