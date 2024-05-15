@@ -4,3 +4,9 @@
 // Default calibration: milligrams per 1 ADC count (Q16 fixed-point)
 #define GC_DEFAULT_MG_PER_COUNT_Q16 38826u
 
+// Default creep model parameters (Q16 fixed-point)
+#define GC_DEFAULT_CREEP_K1_Q16 4u
+#define GC_DEFAULT_CREEP_K2_Q16 7u
+#define GC_DEFAULT_CREEP_ALPHA1_Q16 5695u
+#define GC_DEFAULT_CREEP_ALPHA2_Q16 261u
+
