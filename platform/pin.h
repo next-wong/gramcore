@@ -11,3 +11,11 @@ typedef struct {
   uint16_t mask;
 } GcPin;
 
+typedef enum {
+  GC_PIN_FLOAT_INPUT = 0,
+  GC_PIN_PULLUP_INPUT,
+  GC_PIN_PULLDOWN_INPUT,
+  GC_PIN_PUSH_PULL,
+  GC_PIN_OPEN_DRAIN
+} GcPinMode;
+
