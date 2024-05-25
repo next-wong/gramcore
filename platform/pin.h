@@ -19,3 +19,8 @@ typedef enum {
   GC_PIN_OPEN_DRAIN
 } GcPinMode;
 
+void pin_configure(GcPin pin, GcPinMode mode);
+void pin_write(GcPin pin, int high);
+int pin_read(GcPin pin);
+void pin_toggle(GcPin pin);
+
