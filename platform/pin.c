@@ -13,3 +13,11 @@ void pin_configure(GcPin pin, GcPinMode mode) {
       cfg.GPIO_Mode = GPIO_Mode_IPU;
       break;
     case GC_PIN_PULLDOWN_INPUT:
+      cfg.GPIO_Mode = GPIO_Mode_IPD;
+      break;
+    case GC_PIN_PUSH_PULL:
+      cfg.GPIO_Mode = GPIO_Mode_Out_PP;
+      break;
+    case GC_PIN_OPEN_DRAIN:
+    default:
+      cfg.GPIO_Mode = GPIO_Mode_Out_OD;
