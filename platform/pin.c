@@ -26,3 +26,11 @@ void pin_configure(GcPin pin, GcPinMode mode) {
   GPIO_Init(pin.port, &cfg);
 }
 
+void pin_write(GcPin pin, int high) {
+  if (high) {
+    GPIO_SetBits(pin.port, pin.mask);
+  } else {
+    GPIO_ResetBits(pin.port, pin.mask);
+  }
+}
+
