@@ -21,3 +21,8 @@ void pin_configure(GcPin pin, GcPinMode mode) {
     case GC_PIN_OPEN_DRAIN:
     default:
       cfg.GPIO_Mode = GPIO_Mode_Out_OD;
+      break;
+  }
+  GPIO_Init(pin.port, &cfg);
+}
+
