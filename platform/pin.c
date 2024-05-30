@@ -34,3 +34,7 @@ void pin_write(GcPin pin, int high) {
   }
 }
 
+int pin_read(GcPin pin) {
+  return GPIO_ReadInputDataBit(pin.port, pin.mask) == Bit_SET ? 1 : 0;
+}
+
