@@ -38,3 +38,7 @@ int pin_read(GcPin pin) {
   return GPIO_ReadInputDataBit(pin.port, pin.mask) == Bit_SET ? 1 : 0;
 }
 
+void pin_toggle(GcPin pin) {
+  const int level = GPIO_ReadOutputDataBit(pin.port, pin.mask) == Bit_SET ? 1 : 0;
+  pin_write(pin, level ? 0 : 1);
+}
