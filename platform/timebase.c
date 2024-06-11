@@ -3,3 +3,7 @@
 #include "ch32v10x.h"
 #include "debug.h"
 
+// TIM2: 72MHz / 7200 = 10kHz, counting to 10 generates a 1ms interrupt
+#define GC_TIMEBASE_PRESCALER (7200u - 1u)
+#define GC_TIMEBASE_PERIOD (10u - 1u)
+
