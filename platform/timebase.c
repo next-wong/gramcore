@@ -7,3 +7,8 @@
 #define GC_TIMEBASE_PRESCALER (7200u - 1u)
 #define GC_TIMEBASE_PERIOD (10u - 1u)
 
+static volatile uint32_t g_millis = 0;
+
+void timebase_init(void) {
+  Delay_Init();
+
