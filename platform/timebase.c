@@ -12,3 +12,12 @@ static volatile uint32_t g_millis = 0;
 void timebase_init(void) {
   Delay_Init();
 
+  RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM2, ENABLE);
+
+  TIM_TimeBaseInitTypeDef time_base;
+  time_base.TIM_Prescaler = GC_TIMEBASE_PRESCALER;
+  time_base.TIM_Period = GC_TIMEBASE_PERIOD;
+  time_base.TIM_ClockDivision = TIM_CKD_DIV1;
+  time_base.TIM_CounterMode = TIM_CounterMode_Up;
+  TIM_TimeBaseInit(TIM2, &time_base);
+
