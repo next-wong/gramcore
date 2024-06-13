@@ -21,3 +21,11 @@ void timebase_init(void) {
   time_base.TIM_CounterMode = TIM_CounterMode_Up;
   TIM_TimeBaseInit(TIM2, &time_base);
 
+  TIM_ClearFlag(TIM2, TIM_FLAG_Update);
+  TIM_ITConfig(TIM2, TIM_IT_Update, ENABLE);
+
+  NVIC_InitTypeDef nvic;
+  nvic.NVIC_IRQChannel = TIM2_IRQn;
+  nvic.NVIC_IRQChannelPreemptionPriority = 3;
+  nvic.NVIC_IRQChannelSubPriority = 0;
+  nvic.NVIC_IRQChannelCmd = ENABLE;
