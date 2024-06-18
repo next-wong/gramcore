@@ -29,3 +29,8 @@ void timebase_init(void) {
   nvic.NVIC_IRQChannelPreemptionPriority = 3;
   nvic.NVIC_IRQChannelSubPriority = 0;
   nvic.NVIC_IRQChannelCmd = ENABLE;
+  NVIC_Init(&nvic);
+
+  TIM_Cmd(TIM2, ENABLE);
+}
+
