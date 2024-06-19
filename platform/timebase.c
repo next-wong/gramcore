@@ -38,3 +38,7 @@ uint32_t time_millis(void) {
   return g_millis;
 }
 
+void time_delay_us(uint32_t microseconds) {
+  Delay_Us(microseconds);
+}
+
