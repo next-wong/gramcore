@@ -42,3 +42,7 @@ void time_delay_us(uint32_t microseconds) {
   Delay_Us(microseconds);
 }
 
+void time_delay_ms(uint32_t milliseconds) {
+  Delay_Ms(milliseconds);
+}
+
