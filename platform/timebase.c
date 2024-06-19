@@ -34,3 +34,7 @@ void timebase_init(void) {
   TIM_Cmd(TIM2, ENABLE);
 }
 
+uint32_t time_millis(void) {
+  return g_millis;
+}
+
