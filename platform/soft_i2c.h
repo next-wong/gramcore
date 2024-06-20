@@ -4,3 +4,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "pin.h"
+
+typedef struct {
+  GcPin scl;
+  GcPin sda;
+} GcSoftI2c;
+
