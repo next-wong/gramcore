@@ -16,3 +16,4 @@ void soft_i2c_start(GcSoftI2c* bus);
 void soft_i2c_stop(GcSoftI2c* bus);
 bool soft_i2c_write_byte(GcSoftI2c* bus, uint8_t value);
 
+#endif
