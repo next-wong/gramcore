@@ -26,3 +26,11 @@ void soft_i2c_init(GcSoftI2c* bus, GcPin scl, GcPin sda) {
   pin_write(sda, 1);
 }
 
+void soft_i2c_start(GcSoftI2c* bus) {
+  pin_write(bus->sda, 1);
+  pin_write(bus->scl, 1);
+  i2c_delay();
+  pin_write(bus->sda, 0);
+  i2c_delay();
+  pin_write(bus->scl, 0);
+  i2c_delay();
