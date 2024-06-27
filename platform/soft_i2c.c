@@ -17,3 +17,12 @@ static void write_bit(GcSoftI2c* bus, uint8_t bit) {
   i2c_delay();
 }
 
+void soft_i2c_init(GcSoftI2c* bus, GcPin scl, GcPin sda) {
+  bus->scl = scl;
+  bus->sda = sda;
+  pin_configure(scl, GC_PIN_OPEN_DRAIN);
+  pin_configure(sda, GC_PIN_OPEN_DRAIN);
+  pin_write(scl, 1);
+  pin_write(sda, 1);
+}
+
