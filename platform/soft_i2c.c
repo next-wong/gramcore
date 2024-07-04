@@ -50,3 +50,11 @@ bool soft_i2c_write_byte(GcSoftI2c* bus, uint8_t value) {
     write_bit(bus, (uint8_t)((value >> bit) & 1u));
   }
 
+  // Read the ACK bit on the 9th clock
+  pin_write(bus->sda, 1);
+  i2c_delay();
+  pin_write(bus->scl, 1);
+  i2c_delay();
+  const bool acked = pin_read(bus->sda) == 0;
+  pin_write(bus->scl, 0);
+  i2c_delay();
