@@ -58,3 +58,5 @@ bool soft_i2c_write_byte(GcSoftI2c* bus, uint8_t value) {
   const bool acked = pin_read(bus->sda) == 0;
   pin_write(bus->scl, 0);
   i2c_delay();
+  return acked;
+}
