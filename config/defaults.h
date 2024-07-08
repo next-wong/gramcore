@@ -10,3 +10,8 @@
 #define GC_DEFAULT_CREEP_ALPHA1_Q16 5695u
 #define GC_DEFAULT_CREEP_ALPHA2_Q16 261u
 
+// Filter presets (Q16 smoothing coefficients)
+#define GC_FILTER_ALPHA_FAST_Q16 32768u
+#define GC_FILTER_ALPHA_NORMAL_Q16 8192u
+#define GC_FILTER_ALPHA_SLOW_Q16 2048u
+
