@@ -11,3 +11,7 @@ typedef char gc_uart_ring_size_check[
         ? 1
         : -1];
 
+static volatile uint8_t g_rx_ring[GC_LINK_RX_RING_SIZE];
+static volatile uint8_t g_rx_head = 0;
+static volatile uint8_t g_rx_tail = 0;
+
