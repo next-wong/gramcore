@@ -15,3 +15,12 @@ static volatile uint8_t g_rx_ring[GC_LINK_RX_RING_SIZE];
 static volatile uint8_t g_rx_head = 0;
 static volatile uint8_t g_rx_tail = 0;
 
+void uart_port_init(uint32_t baudrate) {
+  RCC_APB1PeriphClockCmd(RCC_APB1Periph_USART2, ENABLE);
+
+  GPIO_InitTypeDef gpio;
+  gpio.GPIO_Pin = GPIO_Pin_2;
+  gpio.GPIO_Speed = GPIO_Speed_50MHz;
+  gpio.GPIO_Mode = GPIO_Mode_AF_PP;
+  GPIO_Init(GPIOA, &gpio);
+
