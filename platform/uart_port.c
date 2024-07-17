@@ -24,3 +24,7 @@ void uart_port_init(uint32_t baudrate) {
   gpio.GPIO_Mode = GPIO_Mode_AF_PP;
   GPIO_Init(GPIOA, &gpio);
 
+  gpio.GPIO_Pin = GPIO_Pin_3;
+  gpio.GPIO_Mode = GPIO_Mode_IN_FLOATING;
+  GPIO_Init(GPIOA, &gpio);
+
