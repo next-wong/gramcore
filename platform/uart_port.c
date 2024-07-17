@@ -28,3 +28,12 @@ void uart_port_init(uint32_t baudrate) {
   gpio.GPIO_Mode = GPIO_Mode_IN_FLOATING;
   GPIO_Init(GPIOA, &gpio);
 
+  USART_InitTypeDef usart;
+  usart.USART_BaudRate = baudrate;
+  usart.USART_WordLength = USART_WordLength_8b;
+  usart.USART_StopBits = USART_StopBits_1;
+  usart.USART_Parity = USART_Parity_No;
+  usart.USART_HardwareFlowControl = USART_HardwareFlowControl_None;
+  usart.USART_Mode = USART_Mode_Tx | USART_Mode_Rx;
+  USART_Init(USART2, &usart);
+
