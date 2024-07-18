@@ -37,3 +37,12 @@ void uart_port_init(uint32_t baudrate) {
   usart.USART_Mode = USART_Mode_Tx | USART_Mode_Rx;
   USART_Init(USART2, &usart);
 
+  USART_ITConfig(USART2, USART_IT_RXNE, ENABLE);
+
+  NVIC_InitTypeDef nvic;
+  nvic.NVIC_IRQChannel = USART2_IRQn;
+  nvic.NVIC_IRQChannelPreemptionPriority = 2;
+  nvic.NVIC_IRQChannelSubPriority = 1;
+  nvic.NVIC_IRQChannelCmd = ENABLE;
+  NVIC_Init(&nvic);
+
