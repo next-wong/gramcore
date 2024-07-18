@@ -46,3 +46,11 @@ void uart_port_init(uint32_t baudrate) {
   nvic.NVIC_IRQChannelCmd = ENABLE;
   NVIC_Init(&nvic);
 
+  USART_Cmd(USART2, ENABLE);
+}
+
+void uart_port_write(const uint8_t* data, uint32_t length) {
+  for (uint32_t i = 0; i < length; ++i) {
+    USART_SendData(USART2, data[i]);
+    while (USART_GetFlagStatus(USART2, USART_FLAG_TXE) == RESET) {
+    }
