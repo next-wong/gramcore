@@ -54,3 +54,8 @@ void uart_port_write(const uint8_t* data, uint32_t length) {
     USART_SendData(USART2, data[i]);
     while (USART_GetFlagStatus(USART2, USART_FLAG_TXE) == RESET) {
     }
+  }
+  while (USART_GetFlagStatus(USART2, USART_FLAG_TC) == RESET) {
+  }
+}
+
