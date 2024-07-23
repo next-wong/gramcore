@@ -59,3 +59,11 @@ void uart_port_write(const uint8_t* data, uint32_t length) {
   }
 }
 
+bool uart_port_read(uint8_t* out_byte) {
+  if (out_byte == 0) {
+    return false;
+  }
+  const uint8_t tail = g_rx_tail;
+  if (tail == g_rx_head) {
+    return false;
+  }
