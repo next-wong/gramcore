@@ -72,3 +72,11 @@ bool uart_port_read(uint8_t* out_byte) {
   return true;
 }
 
+void USART2_IRQHandler(void) __attribute__((interrupt("WCH-Interrupt-fast")));
+void USART2_IRQHandler(void) {
+  if (USART_GetITStatus(USART2, USART_IT_RXNE) != RESET) {
+    const uint8_t byte = (uint8_t)USART_ReceiveData(USART2);
+    const uint8_t head = g_rx_head;
+    const uint8_t next = (uint8_t)((head + 1u) & GC_UART_RING_MASK);
+    if (next != g_rx_tail) {
+      g_rx_ring[head] = byte;
