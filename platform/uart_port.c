@@ -67,3 +67,8 @@ bool uart_port_read(uint8_t* out_byte) {
   if (tail == g_rx_head) {
     return false;
   }
+  *out_byte = g_rx_ring[tail];
+  g_rx_tail = (uint8_t)((tail + 1u) & GC_UART_RING_MASK);
+  return true;
+}
+
