@@ -80,3 +80,10 @@ void USART2_IRQHandler(void) {
     const uint8_t next = (uint8_t)((head + 1u) & GC_UART_RING_MASK);
     if (next != g_rx_tail) {
       g_rx_ring[head] = byte;
+      g_rx_head = next;
+    }
+  }
+  if (USART_GetFlagStatus(USART2, USART_FLAG_ORE) != RESET) {
+    (void)USART_ReceiveData(USART2);
+  }
+}
