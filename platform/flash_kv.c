@@ -14,3 +14,8 @@ bool flash_kv_write_block(uint32_t address, const void* data, uint32_t length) {
     return false;
   }
   if (length > GC_SETTINGS_FLASH_MAX_BYTES) {
+    return false;
+  }
+
+  FLASH_Unlock();
+
