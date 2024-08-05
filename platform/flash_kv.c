@@ -19,3 +19,8 @@ bool flash_kv_write_block(uint32_t address, const void* data, uint32_t length) {
 
   FLASH_Unlock();
 
+  if (FLASH_ErasePage(address) != FLASH_COMPLETE) {
+    FLASH_Lock();
+    return false;
+  }
+
