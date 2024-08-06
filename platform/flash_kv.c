@@ -24,3 +24,11 @@ bool flash_kv_write_block(uint32_t address, const void* data, uint32_t length) {
     return false;
   }
 
+  const uint8_t* bytes = (const uint8_t*)data;
+  for (uint32_t offset = 0; offset < length; offset += 4u) {
+    uint32_t word = 0;
+    memcpy(&word, bytes + offset, sizeof(word));
+    if (FLASH_ProgramWord(address + offset, word) != FLASH_COMPLETE) {
+      FLASH_Lock();
+      return false;
+    }
