@@ -32,3 +32,8 @@ bool flash_kv_write_block(uint32_t address, const void* data, uint32_t length) {
       FLASH_Lock();
       return false;
     }
+  }
+
+  FLASH_Lock();
+  return true;
+}
