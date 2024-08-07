@@ -12,3 +12,11 @@ typedef struct {
   uint32_t mg_per_count_q16;
   uint32_t creep_k1_q16;
   uint32_t creep_k2_q16;
+  uint32_t creep_alpha1_q16;
+  uint32_t creep_alpha2_q16;
+  uint8_t filter_profile;
+  uint8_t stream_enabled;
+  uint8_t reserved[2];
+  uint32_t crc32;
+} ScaleSettings;
+
