@@ -20,3 +20,7 @@ typedef struct {
   uint32_t crc32;
 } ScaleSettings;
 
+void settings_fill_defaults(ScaleSettings* settings);
+uint32_t settings_compute_crc(const ScaleSettings* settings);
+bool settings_is_valid(const ScaleSettings* settings);
+
