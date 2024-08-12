@@ -24,3 +24,9 @@ void settings_fill_defaults(ScaleSettings* settings);
 uint32_t settings_compute_crc(const ScaleSettings* settings);
 bool settings_is_valid(const ScaleSettings* settings);
 
+// Load from Flash; on validation failure, fill defaults and return false
+bool settings_load(ScaleSettings* settings);
+
+// Write to Flash (failure leaves the in-memory parameters unchanged)
+bool settings_save(ScaleSettings* settings);
+
