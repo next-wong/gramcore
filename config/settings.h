@@ -30,3 +30,4 @@ bool settings_load(ScaleSettings* settings);
 // Write to Flash (failure leaves the in-memory parameters unchanged)
 bool settings_save(ScaleSettings* settings);
 
+#endif
