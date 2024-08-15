@@ -20,3 +20,7 @@ static uint32_t crc32_bytes(const uint8_t* data, uint32_t length) {
       const uint32_t mask = (uint32_t)(-(int32_t)(crc & 1u));
       crc = (crc >> 1) ^ (0xEDB88320u & mask);
     }
+  }
+  return ~crc;
+}
+
