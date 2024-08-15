@@ -12,3 +12,11 @@
 
 typedef char gc_settings_word_check[(sizeof(ScaleSettings) % 4u == 0u) ? 1 : -1];
 
+static uint32_t crc32_bytes(const uint8_t* data, uint32_t length) {
+  uint32_t crc = 0xFFFFFFFFu;
+  for (uint32_t i = 0; i < length; ++i) {
+    crc ^= data[i];
+    for (uint8_t bit = 0; bit < 8u; ++bit) {
+      const uint32_t mask = (uint32_t)(-(int32_t)(crc & 1u));
+      crc = (crc >> 1) ^ (0xEDB88320u & mask);
+    }
