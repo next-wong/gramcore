@@ -24,3 +24,8 @@ static uint32_t crc32_bytes(const uint8_t* data, uint32_t length) {
   return ~crc;
 }
 
+static bool calibration_sane(uint32_t mg_per_count_q16) {
+  // In Q16, allow about 0.015 mg/count to 30 mg/count
+  return mg_per_count_q16 >= 1000u && mg_per_count_q16 <= 2000000u;
+}
+
