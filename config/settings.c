@@ -29,3 +29,11 @@ static bool calibration_sane(uint32_t mg_per_count_q16) {
   return mg_per_count_q16 >= 1000u && mg_per_count_q16 <= 2000000u;
 }
 
+void settings_fill_defaults(ScaleSettings* settings) {
+  if (settings == NULL) {
+    return;
+  }
+  memset(settings, 0, sizeof(*settings));
+  settings->magic = GC_SETTINGS_MAGIC;
+  settings->version = GC_SETTINGS_VERSION;
+  settings->length = (uint16_t)sizeof(*settings);
