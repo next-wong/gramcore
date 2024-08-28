@@ -37,3 +37,12 @@ void settings_fill_defaults(ScaleSettings* settings) {
   settings->magic = GC_SETTINGS_MAGIC;
   settings->version = GC_SETTINGS_VERSION;
   settings->length = (uint16_t)sizeof(*settings);
+  settings->mg_per_count_q16 = GC_DEFAULT_MG_PER_COUNT_Q16;
+  settings->creep_k1_q16 = GC_DEFAULT_CREEP_K1_Q16;
+  settings->creep_k2_q16 = GC_DEFAULT_CREEP_K2_Q16;
+  settings->creep_alpha1_q16 = GC_DEFAULT_CREEP_ALPHA1_Q16;
+  settings->creep_alpha2_q16 = GC_DEFAULT_CREEP_ALPHA2_Q16;
+  settings->filter_profile = GC_DEFAULT_FILTER_PROFILE;
+  settings->stream_enabled = GC_DEFAULT_STREAM_ENABLED;
+}
+
