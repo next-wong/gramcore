@@ -54,3 +54,11 @@ uint32_t settings_compute_crc(const ScaleSettings* settings) {
                      (uint32_t)offsetof(ScaleSettings, crc32));
 }
 
+bool settings_is_valid(const ScaleSettings* settings) {
+  if (settings == NULL) {
+    return false;
+  }
+  if (settings->magic != GC_SETTINGS_MAGIC) {
+    return false;
+  }
+  if (settings->version != GC_SETTINGS_VERSION) {
