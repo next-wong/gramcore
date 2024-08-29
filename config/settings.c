@@ -46,3 +46,11 @@ void settings_fill_defaults(ScaleSettings* settings) {
   settings->stream_enabled = GC_DEFAULT_STREAM_ENABLED;
 }
 
+uint32_t settings_compute_crc(const ScaleSettings* settings) {
+  if (settings == NULL) {
+    return 0;
+  }
+  return crc32_bytes((const uint8_t*)settings,
+                     (uint32_t)offsetof(ScaleSettings, crc32));
+}
+
