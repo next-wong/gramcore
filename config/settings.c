@@ -62,3 +62,11 @@ bool settings_is_valid(const ScaleSettings* settings) {
     return false;
   }
   if (settings->version != GC_SETTINGS_VERSION) {
+    return false;
+  }
+  if (settings->length != (uint16_t)sizeof(*settings)) {
+    return false;
+  }
+  if (settings->filter_profile >= 3u) {
+    return false;
+  }
