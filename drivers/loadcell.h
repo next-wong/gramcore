@@ -9,3 +9,4 @@ void loadcell_init(void);
 bool loadcell_ready(void);
 bool loadcell_read_raw(int32_t* raw_value);
 
+#endif
