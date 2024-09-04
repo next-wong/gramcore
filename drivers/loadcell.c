@@ -12,3 +12,8 @@ void loadcell_init(void) {
   pin_configure(PIN_LOADCELL_DOUT, GC_PIN_FLOAT_INPUT);
 }
 
+bool loadcell_ready(void) {
+  // DOUT low indicates a conversion is complete
+  return pin_read(PIN_LOADCELL_DOUT) == 0;
+}
+
