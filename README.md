@@ -10,3 +10,7 @@ A self-made strain-gauge electronic scale firmware based on the CH32V103C8T6. Th
 - Creep compensation: a dual-time-constant lag model estimates creep and compensates the raw ADC data.
 - Interface display: three pages: weight page, waveform page, and diagnostics page.
 - PC real-time data: sends binary telemetry frames over USART2, and can receive commands such as zero, filter switching, and calibration.
+- Parameter storage: calibration coefficients, filter presets, etc. are stored in internal Flash, protected by magic number, length, and CRC32 checks.
+- Auto power-off: cuts the power latch after about 5 minutes without key or link activity; long-pressing the power key also turns the device off.
+- Status indication: PC13 LED heartbeat blink; the top of the OLED shows status such as stable, tare, hold, and sensor fault.
+
