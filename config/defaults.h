@@ -15,3 +15,7 @@
 #define GC_FILTER_ALPHA_NORMAL_Q16 8192u
 #define GC_FILTER_ALPHA_SLOW_Q16 2048u
 
+// Jump detection: temporarily speed up response when deviation from the current smoothed value exceeds this many counts
+#define GC_FILTER_JUMP_COUNTS 240
+#define GC_FILTER_JUMP_ALPHA_Q16 16384u
+
