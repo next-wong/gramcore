@@ -17,3 +17,8 @@ bool loadcell_ready(void) {
   return pin_read(PIN_LOADCELL_DOUT) == 0;
 }
 
+bool loadcell_read_raw(int32_t* raw_value) {
+  if (raw_value == 0 || !loadcell_ready()) {
+    return false;
+  }
+
