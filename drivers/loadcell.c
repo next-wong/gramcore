@@ -22,3 +22,12 @@ bool loadcell_read_raw(int32_t* raw_value) {
     return false;
   }
 
+  uint32_t bits = 0;
+  for (int i = 0; i < 24; ++i) {
+    pin_write(PIN_LOADCELL_SCK, 1);
+    time_delay_us(GC_LOADCELL_BIT_DELAY_US);
+    bits = (bits << 1) | (uint32_t)(pin_read(PIN_LOADCELL_DOUT) ? 1u : 0u);
+    pin_write(PIN_LOADCELL_SCK, 0);
+    time_delay_us(GC_LOADCELL_BIT_DELAY_US);
+  }
+
