@@ -31,3 +31,9 @@ bool loadcell_read_raw(int32_t* raw_value) {
     time_delay_us(GC_LOADCELL_BIT_DELAY_US);
   }
 
+  // The 25th pulse selects channel A, gain 128 for the next conversion
+  pin_write(PIN_LOADCELL_SCK, 1);
+  time_delay_us(GC_LOADCELL_BIT_DELAY_US);
+  pin_write(PIN_LOADCELL_SCK, 0);
+  time_delay_us(GC_LOADCELL_BIT_DELAY_US);
+
