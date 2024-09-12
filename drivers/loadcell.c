@@ -37,3 +37,9 @@ bool loadcell_read_raw(int32_t* raw_value) {
   pin_write(PIN_LOADCELL_SCK, 0);
   time_delay_us(GC_LOADCELL_BIT_DELAY_US);
 
+  if ((bits & 0x00800000u) != 0u) {
+    bits |= 0xFF000000u;
+  }
+  *raw_value = (int32_t)bits;
+  return true;
+}
