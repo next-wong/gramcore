@@ -15,3 +15,8 @@ typedef enum {
   GC_KEY_6 = 1u << 6,
   GC_KEY_MODE = 1u << 7,
 
+  GC_KEY_7 = 1u << 8,
+  GC_KEY_8 = 1u << 9,
+  GC_KEY_9 = 1u << 10,
+  GC_KEY_OK = 1u << 11,
+
