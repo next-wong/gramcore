@@ -20,3 +20,9 @@ typedef enum {
   GC_KEY_9 = 1u << 10,
   GC_KEY_OK = 1u << 11,
 
+  GC_KEY_SIGN = 1u << 12,
+  GC_KEY_0 = 1u << 13,
+  GC_KEY_DOT = 1u << 14,
+  GC_KEY_CLEAR = 1u << 15
+} GcKey;
+
