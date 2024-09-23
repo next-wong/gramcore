@@ -26,3 +26,8 @@ typedef enum {
   GC_KEY_CLEAR = 1u << 15
 } GcKey;
 
+void key_matrix_init(void);
+
+// Call about every 10ms; returns keys newly pressed since the previous call
+uint16_t key_matrix_poll(void);
+
