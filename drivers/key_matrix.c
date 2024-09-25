@@ -10,3 +10,9 @@ static uint16_t g_reported = 0;
 static uint16_t g_candidate = 0;
 static uint8_t g_same_count = 0;
 
+static uint16_t scan_rows(void) {
+  const GcPin rows[4] = {PIN_KEY_ROW_1, PIN_KEY_ROW_2, PIN_KEY_ROW_3,
+                         PIN_KEY_ROW_4};
+  const GcPin cols[4] = {PIN_KEY_COL_1, PIN_KEY_COL_2, PIN_KEY_COL_3,
+                         PIN_KEY_COL_4};
+
