@@ -16,3 +16,11 @@ static uint16_t scan_rows(void) {
   const GcPin cols[4] = {PIN_KEY_COL_1, PIN_KEY_COL_2, PIN_KEY_COL_3,
                          PIN_KEY_COL_4};
 
+  uint16_t raw = 0;
+  for (int row = 0; row < 4; ++row) {
+    for (int release = 0; release < 4; ++release) {
+      pin_write(rows[release], 1);
+    }
+    pin_write(rows[row], 0);
+    time_delay_us(5);
+
