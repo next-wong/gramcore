@@ -24,3 +24,11 @@ static uint16_t scan_rows(void) {
     pin_write(rows[row], 0);
     time_delay_us(5);
 
+    for (int col = 0; col < 4; ++col) {
+      if (pin_read(cols[col]) == 0) {
+        raw |= (uint16_t)(1u << (row * 4 + col));
+      }
+    }
+    pin_write(rows[row], 1);
+    time_delay_us(5);
+  }
