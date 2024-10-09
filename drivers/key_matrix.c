@@ -49,3 +49,11 @@ void key_matrix_init(void) {
   g_stable = 0;
   g_reported = 0;
   g_candidate = 0;
+  g_same_count = 0;
+}
+
+uint16_t key_matrix_poll(void) {
+  const uint16_t raw = scan_rows();
+  if (raw == g_candidate) {
+    if (g_same_count < GC_KEY_DEBOUNCE_SCANS) {
+      ++g_same_count;
