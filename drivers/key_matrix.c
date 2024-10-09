@@ -32,3 +32,12 @@ static uint16_t scan_rows(void) {
     pin_write(rows[row], 1);
     time_delay_us(5);
   }
+  return raw;
+}
+
+void key_matrix_init(void) {
+  const GcPin rows[4] = {PIN_KEY_ROW_1, PIN_KEY_ROW_2, PIN_KEY_ROW_3,
+                         PIN_KEY_ROW_4};
+  const GcPin cols[4] = {PIN_KEY_COL_1, PIN_KEY_COL_2, PIN_KEY_COL_3,
+                         PIN_KEY_COL_4};
+
