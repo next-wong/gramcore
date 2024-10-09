@@ -41,3 +41,11 @@ void key_matrix_init(void) {
   const GcPin cols[4] = {PIN_KEY_COL_1, PIN_KEY_COL_2, PIN_KEY_COL_3,
                          PIN_KEY_COL_4};
 
+  for (int i = 0; i < 4; ++i) {
+    pin_configure(rows[i], GC_PIN_OPEN_DRAIN);
+    pin_write(rows[i], 1);
+    pin_configure(cols[i], GC_PIN_PULLUP_INPUT);
+  }
+  g_stable = 0;
+  g_reported = 0;
+  g_candidate = 0;
