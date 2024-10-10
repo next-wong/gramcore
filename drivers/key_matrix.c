@@ -57,3 +57,11 @@ uint16_t key_matrix_poll(void) {
   if (raw == g_candidate) {
     if (g_same_count < GC_KEY_DEBOUNCE_SCANS) {
       ++g_same_count;
+    }
+    if (g_same_count >= GC_KEY_DEBOUNCE_SCANS && raw != g_stable) {
+      g_stable = raw;
+      g_same_count = 0;
+    }
+  } else {
+    g_candidate = raw;
+    g_same_count = 0;
