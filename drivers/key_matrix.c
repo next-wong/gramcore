@@ -65,3 +65,10 @@ uint16_t key_matrix_poll(void) {
   } else {
     g_candidate = raw;
     g_same_count = 0;
+  }
+
+  const uint16_t pressed = (uint16_t)(g_stable & ~g_reported);
+  g_reported = g_stable;
+  return pressed;
+}
+
