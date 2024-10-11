@@ -72,3 +72,6 @@ uint16_t key_matrix_poll(void) {
   return pressed;
 }
 
+uint16_t key_matrix_held(void) {
+  return g_stable;
+}
