@@ -9,3 +9,4 @@ void oled_init(void);
 // Write an 8-page x 128-byte monochrome framebuffer
 void oled_write_frame(const uint8_t* framebuffer);
 
+#endif
