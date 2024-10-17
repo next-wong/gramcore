@@ -16,3 +16,11 @@ static void oled_write_cmd(uint8_t command) {
   soft_i2c_write_byte(&g_oled_bus, GC_OLED_CTRL_CMD);
   soft_i2c_write_byte(&g_oled_bus, command);
   soft_i2c_stop(&g_oled_bus);
+}
+
+static void oled_write_cmd2(uint8_t command, uint8_t arg) {
+  soft_i2c_start(&g_oled_bus);
+  soft_i2c_write_byte(&g_oled_bus, GC_OLED_I2C_ADDR);
+  soft_i2c_write_byte(&g_oled_bus, GC_OLED_CTRL_CMD);
+  soft_i2c_write_byte(&g_oled_bus, command);
+  soft_i2c_write_byte(&g_oled_bus, arg);
