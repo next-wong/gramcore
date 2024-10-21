@@ -32,3 +32,8 @@ static void oled_write_data(const uint8_t* data, uint32_t length) {
   soft_i2c_write_byte(&g_oled_bus, GC_OLED_I2C_ADDR);
   soft_i2c_write_byte(&g_oled_bus, GC_OLED_CTRL_DATA);
   for (uint32_t i = 0; i < length; ++i) {
+    soft_i2c_write_byte(&g_oled_bus, data[i]);
+  }
+  soft_i2c_stop(&g_oled_bus);
+}
+
