@@ -37,3 +37,7 @@ static void oled_write_data(const uint8_t* data, uint32_t length) {
   soft_i2c_stop(&g_oled_bus);
 }
 
+void oled_init(void) {
+  soft_i2c_init(&g_oled_bus, PIN_OLED_SCL, PIN_OLED_SDA);
+  time_delay_ms(20);
+
