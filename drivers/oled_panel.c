@@ -41,3 +41,11 @@ void oled_init(void) {
   soft_i2c_init(&g_oled_bus, PIN_OLED_SCL, PIN_OLED_SDA);
   time_delay_ms(20);
 
+  oled_write_cmd(0xAE);          // Display off
+  oled_write_cmd2(0xD5, 0x80);   // Display clock
+  oled_write_cmd2(0xA8, 0x3F);   // 64-row multiplex
+  oled_write_cmd2(0xD3, 0x00);   // Display offset
+  oled_write_cmd(0x40);          // Start line
+  oled_write_cmd2(0x8D, 0x14);   // Internal charge pump
+  oled_write_cmd2(0x20, 0x02);   // Page addressing mode, positioned with 0xB0/0x00/0x10
+  oled_write_cmd(0xA1);          // Segment remap (left-right)
