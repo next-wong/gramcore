@@ -49,3 +49,11 @@ void oled_init(void) {
   oled_write_cmd2(0x8D, 0x14);   // Internal charge pump
   oled_write_cmd2(0x20, 0x02);   // Page addressing mode, positioned with 0xB0/0x00/0x10
   oled_write_cmd(0xA1);          // Segment remap (left-right)
+  oled_write_cmd(0xC8);          // COM scan direction (top-bottom)
+  oled_write_cmd2(0xDA, 0x12);   // COM pin configuration
+  oled_write_cmd2(0x81, 0xCF);   // Contrast
+  oled_write_cmd2(0xD9, 0xF1);   // Pre-charge period
+  oled_write_cmd2(0xDB, 0x40);   // VCOMH
+  oled_write_cmd(0xA4);          // Resume display from RAM
+  oled_write_cmd(0xA6);          // Normal display
+  oled_write_cmd(0xAF);          // Display on
