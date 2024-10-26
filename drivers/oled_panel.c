@@ -65,3 +65,12 @@ void oled_write_frame(const uint8_t* framebuffer) {
     return;
   }
 
+  for (uint8_t page = 0; page < 8u; ++page) {
+    soft_i2c_start(&g_oled_bus);
+    soft_i2c_write_byte(&g_oled_bus, GC_OLED_I2C_ADDR);
+    soft_i2c_write_byte(&g_oled_bus, GC_OLED_CTRL_CMD);
+    soft_i2c_write_byte(&g_oled_bus, (uint8_t)(0xB0u | page));
+    soft_i2c_write_byte(&g_oled_bus, 0x00u);
+    soft_i2c_write_byte(&g_oled_bus, 0x10u);
+    soft_i2c_stop(&g_oled_bus);
+
