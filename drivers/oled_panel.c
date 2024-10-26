@@ -57,3 +57,11 @@ void oled_init(void) {
   oled_write_cmd(0xA4);          // Resume display from RAM
   oled_write_cmd(0xA6);          // Normal display
   oled_write_cmd(0xAF);          // Display on
+  time_delay_ms(50);
+}
+
+void oled_write_frame(const uint8_t* framebuffer) {
+  if (framebuffer == 0) {
+    return;
+  }
+
