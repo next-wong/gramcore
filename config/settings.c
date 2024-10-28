@@ -70,3 +70,12 @@ bool settings_is_valid(const ScaleSettings* settings) {
   if (settings->filter_profile >= 3u) {
     return false;
   }
+  if (settings->stream_enabled > 1u) {
+    return false;
+  }
+  if (!calibration_sane(settings->mg_per_count_q16)) {
+    return false;
+  }
+  return settings->crc32 == settings_compute_crc(settings);
+}
+
