@@ -79,3 +79,8 @@ bool settings_is_valid(const ScaleSettings* settings) {
   return settings->crc32 == settings_compute_crc(settings);
 }
 
+bool settings_load(ScaleSettings* settings) {
+  if (settings == NULL) {
+    return false;
+  }
+
