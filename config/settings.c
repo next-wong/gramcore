@@ -84,3 +84,10 @@ bool settings_load(ScaleSettings* settings) {
     return false;
   }
 
+  ScaleSettings stored;
+  memcpy(&stored, (const void*)GC_SETTINGS_FLASH_ADDR, sizeof(stored));
+  if (settings_is_valid(&stored)) {
+    *settings = stored;
+    return true;
+  }
+
