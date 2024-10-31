@@ -91,3 +91,8 @@ bool settings_load(ScaleSettings* settings) {
     return true;
   }
 
+  settings_fill_defaults(settings);
+  settings->crc32 = settings_compute_crc(settings);
+  return false;
+}
+
