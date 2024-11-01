@@ -96,3 +96,11 @@ bool settings_load(ScaleSettings* settings) {
   return false;
 }
 
+bool settings_save(ScaleSettings* settings) {
+  if (settings == NULL) {
+    return false;
+  }
+  settings->magic = GC_SETTINGS_MAGIC;
+  settings->version = GC_SETTINGS_VERSION;
+  settings->length = (uint16_t)sizeof(*settings);
+  settings->reserved[0] = 0;
