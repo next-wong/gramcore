@@ -104,3 +104,11 @@ bool settings_save(ScaleSettings* settings) {
   settings->version = GC_SETTINGS_VERSION;
   settings->length = (uint16_t)sizeof(*settings);
   settings->reserved[0] = 0;
+  settings->reserved[1] = 0;
+  if (!calibration_sane(settings->mg_per_count_q16)) {
+    return false;
+  }
+  if (settings->filter_profile >= 3u) {
+    settings->filter_profile = GC_DEFAULT_FILTER_PROFILE;
+  }
+  if (settings->stream_enabled > 1u) {
