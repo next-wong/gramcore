@@ -112,3 +112,7 @@ bool settings_save(ScaleSettings* settings) {
     settings->filter_profile = GC_DEFAULT_FILTER_PROFILE;
   }
   if (settings->stream_enabled > 1u) {
+    settings->stream_enabled = 0;
+  }
+  settings->crc32 = settings_compute_crc(settings);
+
