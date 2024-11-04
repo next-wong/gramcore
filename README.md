@@ -14,3 +14,11 @@ A self-made strain-gauge electronic scale firmware based on the CH32V103C8T6. Th
 - Auto power-off: cuts the power latch after about 5 minutes without key or link activity; long-pressing the power key also turns the device off.
 - Status indication: PC13 LED heartbeat blink; the top of the OLED shows status such as stable, tare, hold, and sensor fault.
 
+## Directory Structure (10 top-level folders)
+
+| Directory | Contents |
+| --- | --- |
+| `app/` | Main loop, application state machine, key handling, action callbacks, power management |
+| `board/` | Board initialization, pin definitions, power latch, and status LED |
+| `config/` | Compile-time switches, default calibration and thresholds, Flash parameter structure and access |
+| `display/` | Monochrome canvas, bitmap font, numeric formatting, three interface pages, and UI scheduling |
