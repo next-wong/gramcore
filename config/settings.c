@@ -116,3 +116,9 @@ bool settings_save(ScaleSettings* settings) {
   }
   settings->crc32 = settings_compute_crc(settings);
 
+  if (sizeof(ScaleSettings) > GC_SETTINGS_FLASH_MAX_BYTES) {
+    return false;
+  }
+  return flash_kv_write_block(GC_SETTINGS_FLASH_ADDR, settings,
+                              (uint32_t)sizeof(*settings));
+}
