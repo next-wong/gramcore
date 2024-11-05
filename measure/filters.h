@@ -12,3 +12,8 @@ typedef struct {
   int32_t smoothed;
   uint32_t alpha_q16;
   uint16_t stable_count;
+  bool primed;
+  bool stable;
+  int32_t last_delta;
+} GcFilter;
+
