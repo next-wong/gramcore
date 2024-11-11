@@ -17,3 +17,9 @@ typedef struct {
   int32_t last_delta;
 } GcFilter;
 
+void filter_reset(GcFilter* filter, uint32_t alpha_q16);
+void filter_set_alpha(GcFilter* filter, uint32_t alpha_q16);
+
+// Push one sample, return the smoothed value, and report stability via out_stable
+int32_t filter_push(GcFilter* filter, int32_t sample, bool* out_stable);
+
