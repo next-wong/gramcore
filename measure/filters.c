@@ -16,3 +16,11 @@ static int32_t median_of_window(const int32_t* values, uint8_t count) {
     return (int32_t)(((int64_t)values[0] + values[1]) / 2);
   }
 
+  int32_t a = values[0];
+  int32_t b = values[1];
+  int32_t c = values[2];
+  if (a > b) {
+    const int32_t t = a;
+    a = b;
+    b = t;
+  }
