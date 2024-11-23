@@ -40,3 +40,11 @@ void filter_reset(GcFilter* filter, uint32_t alpha_q16) {
     return;
   }
   memset(filter, 0, sizeof(*filter));
+  filter->alpha_q16 = alpha_q16;
+}
+
+void filter_set_alpha(GcFilter* filter, uint32_t alpha_q16) {
+  if (filter == NULL) {
+    return;
+  }
+  filter->alpha_q16 = alpha_q16;
