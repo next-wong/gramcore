@@ -48,3 +48,11 @@ void filter_set_alpha(GcFilter* filter, uint32_t alpha_q16) {
     return;
   }
   filter->alpha_q16 = alpha_q16;
+}
+
+int32_t filter_push(GcFilter* filter, int32_t sample, bool* out_stable) {
+  if (filter == NULL) {
+    if (out_stable != NULL) {
+      *out_stable = false;
+    }
+    return sample;
