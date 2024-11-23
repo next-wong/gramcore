@@ -32,3 +32,11 @@ static int32_t median_of_window(const int32_t* values, uint8_t count) {
   if (a > b) {
     b = a;
   }
+  return b;
+}
+
+void filter_reset(GcFilter* filter, uint32_t alpha_q16) {
+  if (filter == NULL) {
+    return;
+  }
+  memset(filter, 0, sizeof(*filter));
