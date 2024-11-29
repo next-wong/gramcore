@@ -64,3 +64,11 @@ int32_t filter_push(GcFilter* filter, int32_t sample, bool* out_stable) {
     ++filter->median_count;
   }
   const int32_t median =
+      median_of_window(filter->median_window, filter->median_count);
+
+  if (!filter->primed) {
+    filter->primed = true;
+    filter->smoothed = median;
+    filter->last_delta = 0;
+    filter->stable_count = 0;
+    filter->stable = false;
