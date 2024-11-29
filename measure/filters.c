@@ -56,3 +56,11 @@ int32_t filter_push(GcFilter* filter, int32_t sample, bool* out_stable) {
       *out_stable = false;
     }
     return sample;
+  }
+
+  filter->median_window[filter->median_pos] = sample;
+  filter->median_pos = (uint8_t)((filter->median_pos + 1u) % 3u);
+  if (filter->median_count < 3u) {
+    ++filter->median_count;
+  }
+  const int32_t median =
