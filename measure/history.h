@@ -11,3 +11,8 @@ typedef struct {
   uint16_t count;
 } GcHistory;
 
+// Fill the history with one initial value (used for the display baseline)
+void history_reset(GcHistory* history, int32_t fill_value);
+
+void history_push(GcHistory* history, int32_t value);
+
