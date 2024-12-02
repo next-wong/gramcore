@@ -16,3 +16,8 @@ void history_reset(GcHistory* history, int32_t fill_value);
 
 void history_push(GcHistory* history, int32_t value);
 
+// age=0 is the newest sample; larger age means older data
+int32_t history_at(const GcHistory* history, uint16_t age);
+
+uint16_t history_count(const GcHistory* history);
+
