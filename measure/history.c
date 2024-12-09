@@ -10,3 +10,11 @@ void history_reset(GcHistory* history, int32_t fill_value) {
     history->samples[i] = fill_value;
   }
   history->head = 0;
+  history->count = GC_HISTORY_DEPTH;
+}
+
+void history_push(GcHistory* history, int32_t value) {
+  if (history == NULL) {
+    return;
+  }
+  history->samples[history->head] = value;
