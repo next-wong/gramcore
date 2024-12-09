@@ -2,3 +2,11 @@
 
 #include <stddef.h>
 
+void history_reset(GcHistory* history, int32_t fill_value) {
+  if (history == NULL) {
+    return;
+  }
+  for (uint32_t i = 0; i < GC_HISTORY_DEPTH; ++i) {
+    history->samples[i] = fill_value;
+  }
+  history->head = 0;
