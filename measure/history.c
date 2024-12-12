@@ -18,3 +18,9 @@ void history_push(GcHistory* history, int32_t value) {
     return;
   }
   history->samples[history->head] = value;
+  history->head = (uint16_t)((history->head + 1u) % GC_HISTORY_DEPTH);
+  if (history->count < GC_HISTORY_DEPTH) {
+    ++history->count;
+  }
+}
+
