@@ -24,3 +24,11 @@ void history_push(GcHistory* history, int32_t value) {
   }
 }
 
+int32_t history_at(const GcHistory* history, uint16_t age) {
+  if (history == NULL || history->count == 0u) {
+    return 0;
+  }
+  if (age >= history->count) {
+    age = (uint16_t)(history->count - 1u);
+  }
+  const uint16_t index =
