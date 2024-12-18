@@ -32,3 +32,8 @@ int32_t history_at(const GcHistory* history, uint16_t age) {
     age = (uint16_t)(history->count - 1u);
   }
   const uint16_t index =
+      (uint16_t)((history->head + GC_HISTORY_DEPTH - 1u - age) %
+                 GC_HISTORY_DEPTH);
+  return history->samples[index];
+}
+
