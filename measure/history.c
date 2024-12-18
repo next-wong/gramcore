@@ -37,3 +37,6 @@ int32_t history_at(const GcHistory* history, uint16_t age) {
   return history->samples[index];
 }
 
+uint16_t history_count(const GcHistory* history) {
+  return history == NULL ? 0u : history->count;
+}
