@@ -23,3 +23,8 @@
 #define GC_FILTER_STABLE_TOL_COUNTS 6
 #define GC_FILTER_STABLE_SAMPLE_COUNT 12
 
+// Automatic zero tracking (small drift under no load)
+#define GC_ZERO_TRACK_BAND_COUNTS 60
+#define GC_ZERO_TRACK_HOLD_SAMPLES 16
+#define GC_ZERO_TRACK_ALPHA_SHIFT 6
+
