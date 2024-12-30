@@ -28,3 +28,10 @@
 #define GC_ZERO_TRACK_HOLD_SAMPLES 16
 #define GC_ZERO_TRACK_ALPHA_SHIFT 6
 
+// Number of samples ignored during power-on warm-up
+#define GC_WARMUP_SAMPLES 3u
+
+// Default UI and link state
+#define GC_DEFAULT_FILTER_PROFILE 1u
+#define GC_DEFAULT_STREAM_ENABLED 0u
+
