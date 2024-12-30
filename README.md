@@ -22,3 +22,10 @@ A self-made strain-gauge electronic scale firmware based on the CH32V103C8T6. Th
 | `board/` | Board initialization, pin definitions, power latch, and status LED |
 | `config/` | Compile-time switches, default calibration and thresholds, Flash parameter structure and access |
 | `display/` | Monochrome canvas, bitmap font, numeric formatting, three interface pages, and UI scheduling |
+| `docs/` | Architecture, hardware wiring, serial protocol, and calibration procedure documentation |
+| `drivers/` | Weighing ADC, SSD1306 OLED, and 4x4 matrix keypad drivers |
+| `link/` | Binary frame protocol encoding/decoding, serial link, and host command dispatch |
+| `measure/` | Median/adaptive filtering, creep model, zero tracking, history buffer, measurement engine |
+| `platform/` | GPIO wrapper, 1ms timebase, software I2C, USART2, internal Flash writing |
+| `tools/` | Host-side Python capture/monitor/calibration scripts, plus Makefile build fragments |
+
