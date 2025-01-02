@@ -22,3 +22,4 @@ void creep_model_feed(GcCreepModel* model, int32_t raw);
 
 int32_t creep_model_correction(const GcCreepModel* model, int32_t raw);
 
+#endif
