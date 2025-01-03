@@ -18,3 +18,9 @@ void creep_model_feed(GcCreepModel* model, int32_t raw) {
     return;
   }
   if (!model->primed) {
+    model->lag1 = raw;
+    model->lag2 = raw;
+    model->primed = true;
+    return;
+  }
+
