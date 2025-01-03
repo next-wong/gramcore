@@ -10,3 +10,11 @@ void creep_model_configure(GcCreepModel* model, uint32_t k1_q16, uint32_t k2_q16
   model->k1_q16 = k1_q16;
   model->k2_q16 = k2_q16;
   model->alpha1_q16 = alpha1_q16;
+  model->alpha2_q16 = alpha2_q16;
+}
+
+void creep_model_feed(GcCreepModel* model, int32_t raw) {
+  if (model == NULL) {
+    return;
+  }
+  if (!model->primed) {
