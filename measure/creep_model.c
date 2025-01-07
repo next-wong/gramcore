@@ -24,3 +24,9 @@ void creep_model_feed(GcCreepModel* model, int32_t raw) {
     return;
   }
 
+  const int32_t diff1 = raw - model->lag1;
+  const int32_t diff2 = raw - model->lag2;
+  model->lag1 += (int32_t)(((int64_t)diff1 * model->alpha1_q16) >> 16);
+  model->lag2 += (int32_t)(((int64_t)diff2 * model->alpha2_q16) >> 16);
+}
+
