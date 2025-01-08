@@ -30,3 +30,8 @@ void creep_model_feed(GcCreepModel* model, int32_t raw) {
   model->lag2 += (int32_t)(((int64_t)diff2 * model->alpha2_q16) >> 16);
 }
 
+int32_t creep_model_correction(const GcCreepModel* model, int32_t raw) {
+  if (model == NULL || !model->primed) {
+    return 0;
+  }
+
