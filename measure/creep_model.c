@@ -35,3 +35,9 @@ int32_t creep_model_correction(const GcCreepModel* model, int32_t raw) {
     return 0;
   }
 
+  const int64_t term1 =
+      ((int64_t)(raw - model->lag1) * (int64_t)model->k1_q16) >> 16;
+  const int64_t term2 =
+      ((int64_t)(raw - model->lag2) * (int64_t)model->k2_q16) >> 16;
+  return (int32_t)(term1 + term2);
+}
