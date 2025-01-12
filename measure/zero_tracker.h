@@ -19,3 +19,4 @@ void zero_tracker_set_zero(GcZeroTracker* tracker, int32_t filtered_raw);
 int32_t zero_tracker_track(GcZeroTracker* tracker, int32_t filtered_raw,
                            bool stable);
 
+#endif
