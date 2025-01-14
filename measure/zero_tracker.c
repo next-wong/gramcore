@@ -14,3 +14,11 @@ void zero_tracker_reset(GcZeroTracker* tracker, int32_t baseline) {
   tracker->auto_active = false;
 }
 
+void zero_tracker_set_zero(GcZeroTracker* tracker, int32_t filtered_raw) {
+  if (tracker == NULL) {
+    return;
+  }
+  tracker->zero_offset = filtered_raw;
+  tracker->settle_samples = 0;
+  tracker->user_tare = true;
+  tracker->auto_active = false;
