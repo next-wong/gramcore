@@ -10,3 +10,7 @@ void zero_tracker_reset(GcZeroTracker* tracker, int32_t baseline) {
   }
   tracker->zero_offset = baseline;
   tracker->settle_samples = 0;
+  tracker->user_tare = false;
+  tracker->auto_active = false;
+}
+
