@@ -22,3 +22,11 @@ void zero_tracker_set_zero(GcZeroTracker* tracker, int32_t filtered_raw) {
   tracker->settle_samples = 0;
   tracker->user_tare = true;
   tracker->auto_active = false;
+}
+
+int32_t zero_tracker_track(GcZeroTracker* tracker, int32_t filtered_raw,
+                           bool stable) {
+  if (tracker == NULL) {
+    return filtered_raw;
+  }
+
