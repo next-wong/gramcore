@@ -30,3 +30,11 @@ int32_t zero_tracker_track(GcZeroTracker* tracker, int32_t filtered_raw,
     return filtered_raw;
   }
 
+  int32_t gross = filtered_raw - tracker->zero_offset;
+  const int32_t magnitude = gross < 0 ? -gross : gross;
+
+  if (stable && magnitude <= GC_ZERO_TRACK_BAND_COUNTS) {
+    if (tracker->settle_samples < GC_ZERO_TRACK_HOLD_SAMPLES) {
+      ++tracker->settle_samples;
+    }
+    if (tracker->settle_samples >= GC_ZERO_TRACK_HOLD_SAMPLES) {
