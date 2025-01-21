@@ -46,3 +46,9 @@ int32_t zero_tracker_track(GcZeroTracker* tracker, int32_t filtered_raw,
     }
   } else {
     tracker->settle_samples = 0;
+    tracker->auto_active = false;
+  }
+
+  gross = filtered_raw - tracker->zero_offset;
+  return gross;
+}
