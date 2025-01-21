@@ -38,3 +38,11 @@ int32_t zero_tracker_track(GcZeroTracker* tracker, int32_t filtered_raw,
       ++tracker->settle_samples;
     }
     if (tracker->settle_samples >= GC_ZERO_TRACK_HOLD_SAMPLES) {
+      const int32_t drift = filtered_raw - tracker->zero_offset;
+      tracker->zero_offset += drift >> GC_ZERO_TRACK_ALPHA_SHIFT;
+      tracker->auto_active = true;
+    } else {
+      tracker->auto_active = false;
+    }
+  } else {
+    tracker->settle_samples = 0;
