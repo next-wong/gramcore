@@ -18,3 +18,12 @@ typedef struct {
   int32_t gross_raw;
   int32_t zero_offset;
   int32_t mass_mg;
+  uint32_t sample_count;
+  uint32_t sample_rate_hz;
+  bool primed;
+  bool stable;
+  bool auto_zero;
+  bool user_tare;
+  bool sensor_bad;
+} GcMeasurement;
+
