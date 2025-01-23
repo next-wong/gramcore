@@ -10,3 +10,11 @@
 #include "settings.h"
 #include "zero_tracker.h"
 
+typedef struct {
+  int32_t raw;
+  int32_t corrected_raw;
+  int32_t filtered_raw;
+  int32_t creep_delta;
+  int32_t gross_raw;
+  int32_t zero_offset;
+  int32_t mass_mg;
