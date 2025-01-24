@@ -27,3 +27,11 @@ typedef struct {
   bool sensor_bad;
 } GcMeasurement;
 
+typedef struct {
+  GcCreepModel creep;
+  GcFilter filter;
+  GcZeroTracker zero;
+  GcHistory history;
+  GcMeasurement state;
+  uint32_t mg_per_count_q16;
+  uint8_t profile;
