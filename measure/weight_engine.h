@@ -41,3 +41,9 @@ typedef struct {
   uint32_t total_samples;
 } GcWeightEngine;
 
+void engine_init(GcWeightEngine* engine, const ScaleSettings* settings);
+void engine_configure(GcWeightEngine* engine, const ScaleSettings* settings);
+
+// Feed one raw ADC sample; returns true when the displayed value is updated
+bool engine_process_raw(GcWeightEngine* engine, int32_t raw, uint32_t now_ms);
+
