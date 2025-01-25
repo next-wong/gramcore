@@ -35,3 +35,9 @@ typedef struct {
   GcMeasurement state;
   uint32_t mg_per_count_q16;
   uint8_t profile;
+  uint32_t last_sample_ms;
+  uint32_t sample_interval_ms;
+  uint32_t warmup_left;
+  uint32_t total_samples;
+} GcWeightEngine;
+
