@@ -53,3 +53,4 @@ void engine_check_health(GcWeightEngine* engine, uint32_t now_ms);
 const GcMeasurement* engine_measurement(const GcWeightEngine* engine);
 const GcHistory* engine_history(const GcWeightEngine* engine);
 
+#endif
