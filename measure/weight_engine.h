@@ -47,3 +47,9 @@ void engine_configure(GcWeightEngine* engine, const ScaleSettings* settings);
 // Feed one raw ADC sample; returns true when the displayed value is updated
 bool engine_process_raw(GcWeightEngine* engine, int32_t raw, uint32_t now_ms);
 
+void engine_tare(GcWeightEngine* engine);
+void engine_check_health(GcWeightEngine* engine, uint32_t now_ms);
+
+const GcMeasurement* engine_measurement(const GcWeightEngine* engine);
+const GcHistory* engine_history(const GcWeightEngine* engine);
+
