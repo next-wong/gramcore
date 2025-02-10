@@ -18,3 +18,8 @@ static uint32_t alpha_for_profile(uint8_t profile) {
   }
 }
 
+static int32_t raw_to_mg(const GcWeightEngine* engine, int32_t raw_delta) {
+  const int64_t scaled = (int64_t)raw_delta * (int64_t)engine->mg_per_count_q16;
+  return (int32_t)(scaled >> 16);
+}
+
