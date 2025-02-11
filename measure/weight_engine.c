@@ -23,3 +23,11 @@ static int32_t raw_to_mg(const GcWeightEngine* engine, int32_t raw_delta) {
   return (int32_t)(scaled >> 16);
 }
 
+void engine_configure(GcWeightEngine* engine, const ScaleSettings* settings) {
+  if (engine == NULL || settings == NULL) {
+    return;
+  }
+  engine->mg_per_count_q16 = settings->mg_per_count_q16;
+  engine->profile = settings->filter_profile;
+  filter_set_alpha(&engine->filter, alpha_for_profile(settings->filter_profile));
+  creep_model_configure(&engine->creep, settings->creep_k1_q16,
