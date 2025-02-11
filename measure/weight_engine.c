@@ -31,3 +31,7 @@ void engine_configure(GcWeightEngine* engine, const ScaleSettings* settings) {
   engine->profile = settings->filter_profile;
   filter_set_alpha(&engine->filter, alpha_for_profile(settings->filter_profile));
   creep_model_configure(&engine->creep, settings->creep_k1_q16,
+                        settings->creep_k2_q16, settings->creep_alpha1_q16,
+                        settings->creep_alpha2_q16);
+}
+
