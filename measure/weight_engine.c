@@ -35,3 +35,11 @@ void engine_configure(GcWeightEngine* engine, const ScaleSettings* settings) {
                         settings->creep_alpha2_q16);
 }
 
+void engine_init(GcWeightEngine* engine, const ScaleSettings* settings) {
+  if (engine == NULL) {
+    return;
+  }
+  memset(engine, 0, sizeof(*engine));
+  engine->sample_interval_ms = 100u;
+  engine->warmup_left = GC_WARMUP_SAMPLES;
+  if (settings != NULL) {
