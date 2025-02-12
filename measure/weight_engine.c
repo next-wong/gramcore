@@ -43,3 +43,12 @@ void engine_init(GcWeightEngine* engine, const ScaleSettings* settings) {
   engine->sample_interval_ms = 100u;
   engine->warmup_left = GC_WARMUP_SAMPLES;
   if (settings != NULL) {
+    engine_configure(engine, settings);
+    filter_reset(&engine->filter, alpha_for_profile(settings->filter_profile));
+  } else {
+    filter_reset(&engine->filter, GC_FILTER_ALPHA_NORMAL_Q16);
+  }
+  zero_tracker_reset(&engine->zero, 0);
+  history_reset(&engine->history, 0);
+}
+
