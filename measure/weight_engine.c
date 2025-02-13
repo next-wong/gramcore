@@ -57,3 +57,11 @@ bool engine_process_raw(GcWeightEngine* engine, int32_t raw, uint32_t now_ms) {
     return false;
   }
 
+  if (engine->total_samples > 0u) {
+    const uint32_t interval = now_ms - engine->last_sample_ms;
+    if (interval > 0u && interval < 2000u) {
+      engine->sample_interval_ms =
+          (engine->sample_interval_ms * 7u + interval) / 8u;
+    }
+  }
+  engine->last_sample_ms = now_ms;
