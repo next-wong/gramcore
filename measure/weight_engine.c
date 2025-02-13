@@ -52,3 +52,8 @@ void engine_init(GcWeightEngine* engine, const ScaleSettings* settings) {
   history_reset(&engine->history, 0);
 }
 
+bool engine_process_raw(GcWeightEngine* engine, int32_t raw, uint32_t now_ms) {
+  if (engine == NULL) {
+    return false;
+  }
+
