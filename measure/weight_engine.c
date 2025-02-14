@@ -65,3 +65,8 @@ bool engine_process_raw(GcWeightEngine* engine, int32_t raw, uint32_t now_ms) {
     }
   }
   engine->last_sample_ms = now_ms;
+  ++engine->total_samples;
+
+  engine->state.raw = raw;
+  engine->state.sensor_bad = false;
+
