@@ -70,3 +70,9 @@ bool engine_process_raw(GcWeightEngine* engine, int32_t raw, uint32_t now_ms) {
   engine->state.raw = raw;
   engine->state.sensor_bad = false;
 
+  creep_model_feed(&engine->creep, raw);
+  const int32_t creep_delta = creep_model_correction(&engine->creep, raw);
+  const int32_t corrected = raw + creep_delta;
+  engine->state.creep_delta = creep_delta;
+  engine->state.corrected_raw = corrected;
+
