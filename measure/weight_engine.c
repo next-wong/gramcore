@@ -76,3 +76,8 @@ bool engine_process_raw(GcWeightEngine* engine, int32_t raw, uint32_t now_ms) {
   engine->state.creep_delta = creep_delta;
   engine->state.corrected_raw = corrected;
 
+  bool stable = false;
+  const int32_t filtered = filter_push(&engine->filter, corrected, &stable);
+  engine->state.filtered_raw = filtered;
+  engine->state.stable = stable;
+
