@@ -25,3 +25,7 @@ bool power_manager_should_shutdown(uint32_t now_ms) {
     } else if ((now_ms - g_power_key_down_ms) >= GC_POWER_KEY_HOLD_MS) {
       return true;
     }
+  } else {
+    g_power_key_down = false;
+  }
+
