@@ -11,3 +11,7 @@ int main(void) {
   timebase_init();
   scale_app_init();
 
+  for (;;) {
+    scale_app_step();
+  }
+}
