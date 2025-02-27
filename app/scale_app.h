@@ -4,3 +4,4 @@
 void scale_app_init(void);
 void scale_app_step(void);
 
+#endif
