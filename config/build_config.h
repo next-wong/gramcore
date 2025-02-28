@@ -17,3 +17,11 @@
 #define GC_HEALTH_CHECK_INTERVAL_MS 200u
 #define GC_LED_BLINK_INTERVAL_MS 500u
 
+// Sensor fault detection
+#define GC_SENSOR_STALE_MS 1500u
+
+// Serial link parameters
+#define GC_LINK_BAUDRATE 115200u
+#define GC_LINK_RX_RING_SIZE 128u
+#define GC_LINK_FRAME_MAX_PAYLOAD 32u
+
