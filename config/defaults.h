@@ -35,3 +35,7 @@
 #define GC_DEFAULT_FILTER_PROFILE 1u
 #define GC_DEFAULT_STREAM_ENABLED 0u
 
+// Auto power-off and power key
+#define GC_AUTO_OFF_MS 300000u
+#define GC_POWER_KEY_HOLD_MS 1500u
+
