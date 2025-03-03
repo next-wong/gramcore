@@ -29,3 +29,12 @@ A self-made strain-gauge electronic scale firmware based on the CH32V103C8T6. Th
 | `platform/` | GPIO wrapper, 1ms timebase, software I2C, USART2, internal Flash writing |
 | `tools/` | Host-side Python capture/monitor/calibration scripts, plus Makefile build fragments |
 
+## Hardware Overview
+
+- MCU: CH32V103C8T6
+- Weighing ADC: HX711-compatible two-wire interface (SCLK PB8 / DOUT PB9)
+- Display: SSD1306 128x64 OLED, software I2C (SCL PA5 / SDA PA7)
+- Keypad: 4x4 matrix, rows PB14/PB13/PB12/PB11, columns PB15/PA8/PA9/PA10
+- PC link: USART2 (TX PA2 / RX PA3, default 115200), can connect to a USB-to-serial module
+- Power: power key PA0, power latch PA14/PB7, status LED PC13
+
