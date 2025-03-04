@@ -18,3 +18,7 @@
 #include "ui.h"
 #include "weight_engine.h"
 
+static ScaleSettings g_settings;
+static GcWeightEngine g_engine;
+static GcUiState g_ui;
+
