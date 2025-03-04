@@ -11,3 +11,10 @@
 #include "oled_panel.h"
 #include "power_manager.h"
 #include "protocol.h"
+#include "serial_link.h"
+#include "settings.h"
+#include "timebase.h"
+#include "uart_port.h"
+#include "ui.h"
+#include "weight_engine.h"
+
