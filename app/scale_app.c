@@ -22,3 +22,10 @@ static ScaleSettings g_settings;
 static GcWeightEngine g_engine;
 static GcUiState g_ui;
 
+static uint32_t g_last_key_scan_ms = 0;
+static uint32_t g_last_ui_render_ms = 0;
+static uint32_t g_last_telemetry_ms = 0;
+static uint32_t g_last_health_ms = 0;
+static uint32_t g_last_led_ms = 0;
+static bool g_led_on = false;
+
