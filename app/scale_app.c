@@ -29,3 +29,9 @@ static uint32_t g_last_health_ms = 0;
 static uint32_t g_last_led_ms = 0;
 static bool g_led_on = false;
 
+static void hook_tare(void) {
+  engine_tare(&g_engine);
+  ui_mark_dirty(&g_ui);
+  power_manager_touch(time_millis());
+}
+
