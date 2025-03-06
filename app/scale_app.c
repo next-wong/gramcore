@@ -35,3 +35,9 @@ static void hook_tare(void) {
   power_manager_touch(time_millis());
 }
 
+static void hook_stream(uint8_t enabled) {
+  g_settings.stream_enabled = enabled ? 1u : 0u;
+  ui_mark_dirty(&g_ui);
+  power_manager_touch(time_millis());
+}
+
