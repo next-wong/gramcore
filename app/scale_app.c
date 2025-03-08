@@ -49,3 +49,11 @@ static void hook_profile(uint8_t profile) {
   engine_configure(&g_engine, &g_settings);
   settings_save(&g_settings);
   ui_mark_dirty(&g_ui);
+  power_manager_touch(time_millis());
+}
+
+static uint8_t hook_get_settings(uint8_t* payload, uint8_t* length) {
+  if (payload == NULL || length == NULL) {
+    return GC_STATUS_BAD_ARG;
+  }
+  protocol_put_u32(&payload[0], g_settings.mg_per_count_q16);
