@@ -41,3 +41,11 @@ static void hook_stream(uint8_t enabled) {
   power_manager_touch(time_millis());
 }
 
+static void hook_profile(uint8_t profile) {
+  if (profile >= 3u) {
+    return;
+  }
+  g_settings.filter_profile = profile;
+  engine_configure(&g_engine, &g_settings);
+  settings_save(&g_settings);
+  ui_mark_dirty(&g_ui);
