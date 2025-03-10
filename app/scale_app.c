@@ -65,3 +65,11 @@ static uint8_t hook_get_settings(uint8_t* payload, uint8_t* length) {
   payload[21] = g_settings.stream_enabled;
   *length = 22u;
   return GC_STATUS_OK;
+}
+
+static uint8_t hook_set_scale(uint32_t mg_per_count_q16) {
+  if (mg_per_count_q16 < 1000u || mg_per_count_q16 > 2000000u) {
+    return GC_STATUS_BAD_ARG;
+  }
+  const uint32_t previous = g_settings.mg_per_count_q16;
+  g_settings.mg_per_count_q16 = mg_per_count_q16;
