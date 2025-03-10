@@ -57,3 +57,11 @@ static uint8_t hook_get_settings(uint8_t* payload, uint8_t* length) {
     return GC_STATUS_BAD_ARG;
   }
   protocol_put_u32(&payload[0], g_settings.mg_per_count_q16);
+  protocol_put_u32(&payload[4], g_settings.creep_k1_q16);
+  protocol_put_u32(&payload[8], g_settings.creep_k2_q16);
+  protocol_put_u32(&payload[12], g_settings.creep_alpha1_q16);
+  protocol_put_u32(&payload[16], g_settings.creep_alpha2_q16);
+  payload[20] = g_settings.filter_profile;
+  payload[21] = g_settings.stream_enabled;
+  *length = 22u;
+  return GC_STATUS_OK;
