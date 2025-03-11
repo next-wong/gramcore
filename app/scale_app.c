@@ -73,3 +73,11 @@ static uint8_t hook_set_scale(uint32_t mg_per_count_q16) {
   }
   const uint32_t previous = g_settings.mg_per_count_q16;
   g_settings.mg_per_count_q16 = mg_per_count_q16;
+  engine_configure(&g_engine, &g_settings);
+  if (!settings_save(&g_settings)) {
+    g_settings.mg_per_count_q16 = previous;
+    engine_configure(&g_engine, &g_settings);
+    return GC_STATUS_STORAGE_ERROR;
+  }
+  ui_mark_dirty(&g_ui);
+  power_manager_touch(time_millis());
