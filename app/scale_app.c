@@ -81,3 +81,12 @@ static uint8_t hook_set_scale(uint32_t mg_per_count_q16) {
   }
   ui_mark_dirty(&g_ui);
   power_manager_touch(time_millis());
+  return GC_STATUS_OK;
+}
+
+static void handle_keys(uint32_t now_ms) {
+  const uint16_t pressed = key_matrix_poll();
+  if (pressed == 0u) {
+    return;
+  }
+
