@@ -90,3 +90,11 @@ static void handle_keys(uint32_t now_ms) {
     return;
   }
 
+  power_manager_touch(now_ms);
+
+  if ((pressed & GC_KEY_CLEAR) != 0u) {
+    engine_tare(&g_engine);
+  }
+  if ((pressed & GC_KEY_MODE) != 0u) {
+    ui_next_page(&g_ui);
+  }
