@@ -98,3 +98,11 @@ static void handle_keys(uint32_t now_ms) {
   if ((pressed & GC_KEY_MODE) != 0u) {
     ui_next_page(&g_ui);
   }
+  if ((pressed & GC_KEY_OK) != 0u) {
+    ui_toggle_hold(&g_ui, engine_measurement(&g_engine));
+  }
+  if ((pressed & GC_KEY_SIGN) != 0u) {
+    const uint8_t next = (uint8_t)((g_settings.filter_profile + 1u) % 3u);
+    g_settings.filter_profile = next;
+    engine_configure(&g_engine, &g_settings);
+    settings_save(&g_settings);
