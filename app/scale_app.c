@@ -106,3 +106,8 @@ static void handle_keys(uint32_t now_ms) {
     g_settings.filter_profile = next;
     engine_configure(&g_engine, &g_settings);
     settings_save(&g_settings);
+  }
+  if ((pressed & GC_KEY_SET) != 0u) {
+    g_settings.stream_enabled = g_settings.stream_enabled != 0u ? 0u : 1u;
+  }
+
