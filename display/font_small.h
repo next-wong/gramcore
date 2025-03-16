@@ -9,3 +9,4 @@
 // Returns a 5-row 3-column glyph: bit2 is the leftmost pixel; row data occupies bits 0..14 in order
 uint16_t font_small_glyph(char c);
 
+#endif
