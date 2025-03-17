@@ -11,3 +11,11 @@ static const uint16_t kGlyphs[64] = {
     GC_GLYPH(5, 7, 5, 7, 5),  // 35 #
     GC_GLYPH(2, 7, 6, 3, 2),  // 36 $
     GC_GLYPH(5, 1, 2, 4, 5),  // 37 %
+    GC_GLYPH(2, 5, 2, 5, 3),  // 38 &
+    GC_GLYPH(2, 2, 0, 0, 0),  // 39 '
+    GC_GLYPH(1, 2, 2, 2, 1),  // 40 (
+    GC_GLYPH(4, 2, 2, 2, 4),  // 41 )
+    GC_GLYPH(0, 5, 2, 5, 0),  // 42 *
+    GC_GLYPH(0, 2, 7, 2, 0),  // 43 +
+    GC_GLYPH(0, 0, 0, 2, 4),  // 44 ,
+    GC_GLYPH(0, 0, 7, 0, 0),  // 45 -
