@@ -51,3 +51,11 @@ static const uint16_t kGlyphs[64] = {
     GC_GLYPH(5, 5, 6, 5, 5),  // 75 K
     GC_GLYPH(4, 4, 4, 4, 7),  // 76 L
     GC_GLYPH(5, 7, 7, 5, 5),  // 77 M
+    GC_GLYPH(6, 5, 5, 5, 5),  // 78 N
+    GC_GLYPH(7, 5, 5, 5, 7),  // 79 O
+    GC_GLYPH(7, 5, 7, 4, 4),  // 80 P
+    GC_GLYPH(7, 5, 5, 7, 1),  // 81 Q
+    GC_GLYPH(6, 5, 6, 5, 5),  // 82 R
+    GC_GLYPH(3, 4, 2, 1, 6),  // 83 S
+    GC_GLYPH(7, 2, 2, 2, 2),  // 84 T
+    GC_GLYPH(5, 5, 5, 5, 7),  // 85 U
