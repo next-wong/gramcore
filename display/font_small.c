@@ -71,3 +71,11 @@ static const uint16_t kGlyphs[64] = {
     GC_GLYPH(0, 0, 0, 0, 7),  // 95 _
 };
 
+uint16_t font_small_glyph(char c) {
+  unsigned char code = (unsigned char)c;
+  if (code >= 'a' && code <= 'z') {
+    code = (unsigned char)(code - ('a' - 'A'));
+  }
+  int index = (int)code - 32;
+  if (index < 0 || index >= 64) {
+    index = '?' - 32;
