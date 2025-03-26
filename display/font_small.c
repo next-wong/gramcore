@@ -79,3 +79,6 @@ uint16_t font_small_glyph(char c) {
   int index = (int)code - 32;
   if (index < 0 || index >= 64) {
     index = '?' - 32;
+  }
+  return kGlyphs[index];
+}
