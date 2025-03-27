@@ -4,3 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#define GC_GFX_WIDTH 128
+#define GC_GFX_HEIGHT 64
+#define GC_GFX_PAGES (GC_GFX_HEIGHT / 8)
+
