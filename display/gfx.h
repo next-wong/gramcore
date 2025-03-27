@@ -8,3 +8,7 @@
 #define GC_GFX_HEIGHT 64
 #define GC_GFX_PAGES (GC_GFX_HEIGHT / 8)
 
+typedef struct {
+  uint8_t pages[GC_GFX_PAGES][GC_GFX_WIDTH];
+} GcCanvas;
+
