@@ -20,3 +20,7 @@ void gfx_hline(GcCanvas* canvas, int x, int y, int width, bool on);
 void gfx_vline(GcCanvas* canvas, int x, int y, int height, bool on);
 void gfx_line(GcCanvas* canvas, int x0, int y0, int x1, int y1, bool on);
 
+// 3x5 bitmap text, scale is the integer magnification factor
+void gfx_text(GcCanvas* canvas, int x, int y, const char* text, uint8_t scale);
+int gfx_text_width(const char* text, uint8_t scale);
+
