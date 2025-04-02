@@ -24,3 +24,6 @@ void gfx_line(GcCanvas* canvas, int x0, int y0, int x1, int y1, bool on);
 void gfx_text(GcCanvas* canvas, int x, int y, const char* text, uint8_t scale);
 int gfx_text_width(const char* text, uint8_t scale);
 
+void gfx_present(const GcCanvas* canvas);
+
+#endif
