@@ -35,3 +35,7 @@ void gfx_fill_rect(GcCanvas* canvas, int x, int y, int width, int height,
   for (int py = y; py < y + height; ++py) {
     for (int px = x; px < x + width; ++px) {
       gfx_pixel(canvas, px, py, on);
+    }
+  }
+}
+
