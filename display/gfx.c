@@ -43,3 +43,7 @@ void gfx_hline(GcCanvas* canvas, int x, int y, int width, bool on) {
   gfx_fill_rect(canvas, x, y, width, 1, on);
 }
 
+void gfx_vline(GcCanvas* canvas, int x, int y, int height, bool on) {
+  gfx_fill_rect(canvas, x, y, 1, height, on);
+}
+
