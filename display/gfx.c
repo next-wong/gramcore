@@ -47,3 +47,11 @@ void gfx_vline(GcCanvas* canvas, int x, int y, int height, bool on) {
   gfx_fill_rect(canvas, x, y, 1, height, on);
 }
 
+void gfx_line(GcCanvas* canvas, int x0, int y0, int x1, int y1, bool on) {
+  int dx = x1 - x0;
+  int dy = y1 - y0;
+  const int step_x = dx >= 0 ? 1 : -1;
+  const int step_y = dy >= 0 ? 1 : -1;
+  if (dx < 0) {
+    dx = -dx;
+  }
