@@ -55,3 +55,7 @@ void gfx_line(GcCanvas* canvas, int x0, int y0, int x1, int y1, bool on) {
   if (dx < 0) {
     dx = -dx;
   }
+  if (dy < 0) {
+    dy = -dy;
+  }
+
