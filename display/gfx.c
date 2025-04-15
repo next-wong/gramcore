@@ -67,3 +67,11 @@ void gfx_line(GcCanvas* canvas, int x0, int y0, int x1, int y1, bool on) {
     }
     const int e2 = err * 2;
     if (e2 > -dy) {
+      err -= dy;
+      x0 += step_x;
+    }
+    if (e2 < dx) {
+      err += dx;
+      y0 += step_y;
+    }
+  }
