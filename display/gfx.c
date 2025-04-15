@@ -59,3 +59,11 @@ void gfx_line(GcCanvas* canvas, int x0, int y0, int x1, int y1, bool on) {
     dy = -dy;
   }
 
+  int err = dx - dy;
+  for (;;) {
+    gfx_pixel(canvas, x0, y0, on);
+    if (x0 == x1 && y0 == y1) {
+      break;
+    }
+    const int e2 = err * 2;
+    if (e2 > -dy) {
