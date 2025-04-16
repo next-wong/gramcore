@@ -75,3 +75,11 @@ void gfx_line(GcCanvas* canvas, int x0, int y0, int x1, int y1, bool on) {
       y0 += step_y;
     }
   }
+}
+
+int gfx_text_width(const char* text, uint8_t scale) {
+  if (text == NULL || scale == 0u) {
+    return 0;
+  }
+  int length = 0;
+  while (text[length] != '\0') {
