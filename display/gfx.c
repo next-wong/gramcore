@@ -83,3 +83,8 @@ int gfx_text_width(const char* text, uint8_t scale) {
   }
   int length = 0;
   while (text[length] != '\0') {
+    ++length;
+  }
+  return length * (GC_FONT_WIDTH + 1) * (int)scale;
+}
+
