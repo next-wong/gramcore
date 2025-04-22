@@ -16,3 +16,9 @@ void format_mass_grams(int32_t mass_mg, char* buffer, uint32_t buffer_size) {
     return;
   }
 
+  const char* sign = mass_mg < 0 ? "-" : "";
+  const long grams = (long)(magnitude / 1000);
+  const long hundredths = (long)((magnitude % 1000) / 10);
+  snprintf(buffer, buffer_size, "%s%ld.%02ld", sign, grams, hundredths);
+}
+
