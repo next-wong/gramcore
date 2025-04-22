@@ -9,3 +9,10 @@ void format_mass_grams(int32_t mass_mg, char* buffer, uint32_t buffer_size) {
     return;
   }
 
+  const int64_t magnitude =
+      mass_mg < 0 ? -(int64_t)mass_mg : (int64_t)mass_mg;
+  if (magnitude > (int64_t)GC_MASS_DISPLAY_LIMIT_MG) {
+    snprintf(buffer, buffer_size, "OL");
+    return;
+  }
+
