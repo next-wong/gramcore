@@ -22,3 +22,11 @@ void format_mass_grams(int32_t mass_mg, char* buffer, uint32_t buffer_size) {
   snprintf(buffer, buffer_size, "%s%ld.%02ld", sign, grams, hundredths);
 }
 
+void format_duration(uint32_t seconds, char* buffer, uint32_t buffer_size) {
+  if (buffer == NULL || buffer_size == 0u) {
+    return;
+  }
+  const uint32_t hours = seconds / 3600u;
+  const uint32_t minutes = (seconds % 3600u) / 60u;
+  const uint32_t secs = seconds % 60u;
+  if (hours > 0u) {
