@@ -30,3 +30,10 @@ void format_duration(uint32_t seconds, char* buffer, uint32_t buffer_size) {
   const uint32_t minutes = (seconds % 3600u) / 60u;
   const uint32_t secs = seconds % 60u;
   if (hours > 0u) {
+    snprintf(buffer, buffer_size, "%lu:%02lu:%02lu", (unsigned long)hours,
+             (unsigned long)minutes, (unsigned long)secs);
+  } else {
+    snprintf(buffer, buffer_size, "%02lu:%02lu", (unsigned long)minutes,
+             (unsigned long)secs);
+  }
+}
