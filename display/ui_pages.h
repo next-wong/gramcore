@@ -17,3 +17,10 @@ void page_draw_weight(GcCanvas* canvas, const GcMeasurement* measurement,
                       const ScaleSettings* settings, bool link_on, bool hold,
                       uint8_t page_index);
 
+void page_draw_wave(GcCanvas* canvas, const GcMeasurement* measurement,
+                    const GcHistory* history, bool hold, uint8_t page_index);
+
+void page_draw_info(GcCanvas* canvas, const GcMeasurement* measurement,
+                    const ScaleSettings* settings, bool link_on,
+                    uint32_t now_ms);
+
