@@ -24,3 +24,4 @@ void page_draw_info(GcCanvas* canvas, const GcMeasurement* measurement,
                     const ScaleSettings* settings, bool link_on,
                     uint32_t now_ms);
 
+#endif
