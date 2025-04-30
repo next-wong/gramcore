@@ -2,3 +2,11 @@
 
 #include <stdio.h>
 
+void page_text_centered(GcCanvas* canvas, int y, const char* text, uint8_t scale) {
+  if (canvas == NULL || text == NULL) {
+    return;
+  }
+  const int width = gfx_text_width(text, scale);
+  int x = (GC_GFX_WIDTH - width) / 2;
+  if (x < 0) {
+    x = 0;
