@@ -10,3 +10,7 @@ void page_text_centered(GcCanvas* canvas, int y, const char* text, uint8_t scale
   int x = (GC_GFX_WIDTH - width) / 2;
   if (x < 0) {
     x = 0;
+  }
+  gfx_text(canvas, x, y, text, scale);
+}
+
