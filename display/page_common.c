@@ -28,3 +28,9 @@ void page_draw_top_status(GcCanvas* canvas, const GcMeasurement* measurement,
   } else if (measurement->user_tare) {
     left = "TARE";
   }
+  gfx_text(canvas, 0, 0, left, 1);
+
+  if (measurement->primed && !measurement->sensor_bad) {
+    gfx_text(canvas, 52, 0, measurement->stable ? "STABLE" : "MOVE", 1);
+  }
+
