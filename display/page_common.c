@@ -20,3 +20,11 @@ void page_draw_top_status(GcCanvas* canvas, const GcMeasurement* measurement,
     return;
   }
 
+  const char* left = "NET";
+  if (measurement->sensor_bad) {
+    left = "NOADC";
+  } else if (!measurement->primed) {
+    left = "INIT";
+  } else if (measurement->user_tare) {
+    left = "TARE";
+  }
