@@ -14,3 +14,9 @@ void page_text_centered(GcCanvas* canvas, int y, const char* text, uint8_t scale
   gfx_text(canvas, x, y, text, scale);
 }
 
+void page_draw_top_status(GcCanvas* canvas, const GcMeasurement* measurement,
+                          bool hold, uint8_t page_index) {
+  if (canvas == NULL || measurement == NULL) {
+    return;
+  }
+
