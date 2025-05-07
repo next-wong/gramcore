@@ -34,3 +34,11 @@ void page_draw_top_status(GcCanvas* canvas, const GcMeasurement* measurement,
     gfx_text(canvas, 52, 0, measurement->stable ? "STABLE" : "MOVE", 1);
   }
 
+  char right[8];
+  if (hold) {
+    snprintf(right, sizeof(right), "HOLD");
+  } else {
+    snprintf(right, sizeof(right), "%u/3", (unsigned)(page_index + 1u));
+  }
+  const int right_width = gfx_text_width(right, 1);
+  int right_x = GC_GFX_WIDTH - right_width;
