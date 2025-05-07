@@ -38,3 +38,7 @@ A self-made strain-gauge electronic scale firmware based on the CH32V103C8T6. Th
 - PC link: USART2 (TX PA2 / RX PA3, default 115200), can connect to a USB-to-serial module
 - Power: power key PA0, power latch PA14/PB7, status LED PC13
 
+For detailed wiring and precautions, see `docs/hardware.md`.
+
+## Build and Flash
+
