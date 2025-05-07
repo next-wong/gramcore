@@ -42,3 +42,8 @@ void page_draw_top_status(GcCanvas* canvas, const GcMeasurement* measurement,
   }
   const int right_width = gfx_text_width(right, 1);
   int right_x = GC_GFX_WIDTH - right_width;
+  if (right_x < 0) {
+    right_x = 0;
+  }
+  gfx_text(canvas, right_x, 0, right, 1);
+}
