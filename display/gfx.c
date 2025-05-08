@@ -88,3 +88,11 @@ int gfx_text_width(const char* text, uint8_t scale) {
   return length * (GC_FONT_WIDTH + 1) * (int)scale;
 }
 
+void gfx_text(GcCanvas* canvas, int x, int y, const char* text, uint8_t scale) {
+  if (canvas == NULL || text == NULL || scale == 0u) {
+    return;
+  }
+  const int advance = (GC_FONT_WIDTH + 1) * (int)scale;
+  int cursor = x;
+  while (*text != '\0') {
+    const uint16_t glyph = font_small_glyph(*text);
