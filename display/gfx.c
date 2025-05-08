@@ -96,3 +96,11 @@ void gfx_text(GcCanvas* canvas, int x, int y, const char* text, uint8_t scale) {
   int cursor = x;
   while (*text != '\0') {
     const uint16_t glyph = font_small_glyph(*text);
+    for (int row = 0; row < GC_FONT_HEIGHT; ++row) {
+      const uint8_t bits = (uint8_t)((glyph >> (row * 3)) & 0x07u);
+      for (int col = 0; col < GC_FONT_WIDTH; ++col) {
+        if ((bits & (1u << (GC_FONT_WIDTH - 1 - col))) != 0u) {
+          gfx_fill_rect(canvas, cursor + col * (int)scale,
+                        y + row * (int)scale, (int)scale, (int)scale, true);
+        }
+      }
