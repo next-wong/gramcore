@@ -104,3 +104,9 @@ void gfx_text(GcCanvas* canvas, int x, int y, const char* text, uint8_t scale) {
                         y + row * (int)scale, (int)scale, (int)scale, true);
         }
       }
+    }
+    cursor += advance;
+    ++text;
+  }
+}
+
