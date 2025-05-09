@@ -110,3 +110,8 @@ void gfx_text(GcCanvas* canvas, int x, int y, const char* text, uint8_t scale) {
   }
 }
 
+void gfx_present(const GcCanvas* canvas) {
+  if (canvas != NULL) {
+    oled_write_frame(&canvas->pages[0][0]);
+  }
+}
