@@ -4,3 +4,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "gfx.h"
+#include "history.h"
+#include "settings.h"
+#include "weight_engine.h"
+
