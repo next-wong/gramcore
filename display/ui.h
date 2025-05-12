@@ -16,3 +16,11 @@ typedef enum {
   GC_PAGE_COUNT = 3
 } GcPage;
 
+typedef struct {
+  GcPage page;
+  bool hold;
+  GcMeasurement frozen;
+  GcCanvas canvas;
+  bool dirty;
+} GcUiState;
+
