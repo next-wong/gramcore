@@ -29,3 +29,7 @@ void ui_next_page(GcUiState* ui);
 void ui_toggle_hold(GcUiState* ui, const GcMeasurement* live);
 void ui_mark_dirty(GcUiState* ui);
 
+void ui_render(GcUiState* ui, const GcMeasurement* live,
+               const GcHistory* history, const ScaleSettings* settings,
+               bool link_streaming, uint32_t now_ms);
+
