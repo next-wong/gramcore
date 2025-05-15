@@ -11,3 +11,8 @@ void ui_init(GcUiState* ui) {
   }
   memset(ui, 0, sizeof(*ui));
   ui->page = GC_PAGE_WEIGHT;
+  ui->hold = false;
+  ui->dirty = true;
+  gfx_clear(&ui->canvas);
+}
+
