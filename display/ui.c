@@ -16,3 +16,11 @@ void ui_init(GcUiState* ui) {
   gfx_clear(&ui->canvas);
 }
 
+void ui_next_page(GcUiState* ui) {
+  if (ui == NULL) {
+    return;
+  }
+  ui->page = (GcPage)(((uint32_t)ui->page + 1u) % (uint32_t)GC_PAGE_COUNT);
+  ui->dirty = true;
+}
+
