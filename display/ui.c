@@ -24,3 +24,11 @@ void ui_next_page(GcUiState* ui) {
   ui->dirty = true;
 }
 
+void ui_toggle_hold(GcUiState* ui, const GcMeasurement* live) {
+  if (ui == NULL) {
+    return;
+  }
+  if (!ui->hold) {
+    if (live != NULL) {
+      ui->frozen = *live;
+    }
