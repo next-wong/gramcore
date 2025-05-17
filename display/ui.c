@@ -32,3 +32,10 @@ void ui_toggle_hold(GcUiState* ui, const GcMeasurement* live) {
     if (live != NULL) {
       ui->frozen = *live;
     }
+    ui->hold = true;
+  } else {
+    ui->hold = false;
+  }
+  ui->dirty = true;
+}
+
