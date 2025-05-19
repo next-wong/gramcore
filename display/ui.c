@@ -39,3 +39,9 @@ void ui_toggle_hold(GcUiState* ui, const GcMeasurement* live) {
   ui->dirty = true;
 }
 
+void ui_mark_dirty(GcUiState* ui) {
+  if (ui != NULL) {
+    ui->dirty = true;
+  }
+}
+
