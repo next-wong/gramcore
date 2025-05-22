@@ -12,3 +12,11 @@ void page_draw_weight(GcCanvas* canvas, const GcMeasurement* measurement,
     return;
   }
 
+  page_draw_top_status(canvas, measurement, hold, page_index);
+
+  char mass_text[16];
+  if (!measurement->primed) {
+    snprintf(mass_text, sizeof(mass_text), "----.--");
+  } else if (measurement->sensor_bad) {
+    snprintf(mass_text, sizeof(mass_text), "ERROR");
+  } else {
