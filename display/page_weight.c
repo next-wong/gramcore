@@ -20,3 +20,11 @@ void page_draw_weight(GcCanvas* canvas, const GcMeasurement* measurement,
   } else if (measurement->sensor_bad) {
     snprintf(mass_text, sizeof(mass_text), "ERROR");
   } else {
+    format_mass_grams(measurement->mass_mg, mass_text, sizeof(mass_text));
+  }
+
+  const uint8_t large_scale = 3;
+  const int text_width = gfx_text_width(mass_text, large_scale);
+  int text_x = 106 - text_width;
+  if (text_x < 0) {
+    text_x = 0;
