@@ -28,3 +28,10 @@ void page_draw_weight(GcCanvas* canvas, const GcMeasurement* measurement,
   int text_x = 106 - text_width;
   if (text_x < 0) {
     text_x = 0;
+  }
+  gfx_text(canvas, text_x, 18, mass_text, large_scale);
+
+  if (measurement->primed && !measurement->sensor_bad) {
+    gfx_text(canvas, 110, 31, "G", 2);
+  }
+
