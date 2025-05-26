@@ -35,3 +35,10 @@ void page_draw_weight(GcCanvas* canvas, const GcMeasurement* measurement,
     gfx_text(canvas, 110, 31, "G", 2);
   }
 
+  const char* profile = "NORM";
+  if (settings->filter_profile == 0u) {
+    profile = "FAST";
+  } else if (settings->filter_profile == 2u) {
+    profile = "SLOW";
+  }
+
