@@ -42,3 +42,8 @@ void page_draw_weight(GcCanvas* canvas, const GcMeasurement* measurement,
     profile = "SLOW";
   }
 
+  char footer[32];
+  snprintf(footer, sizeof(footer), "FLT:%s  LINK:%s", profile,
+           link_on ? "ON" : "OFF");
+  gfx_text(canvas, 0, 56, footer, 1);
+
