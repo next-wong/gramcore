@@ -55,3 +55,8 @@ void page_draw_weight(GcCanvas* canvas, const GcMeasurement* measurement,
   } else if (hold) {
     tag = "DISPLAY HOLD";
   } else if (measurement->auto_zero) {
+    tag = "AUTO ZERO";
+  } else if (measurement->user_tare) {
+    tag = "TARE";
+  }
+
