@@ -47,3 +47,11 @@ void page_draw_weight(GcCanvas* canvas, const GcMeasurement* measurement,
            link_on ? "ON" : "OFF");
   gfx_text(canvas, 0, 56, footer, 1);
 
+  const char* tag = NULL;
+  if (measurement->sensor_bad) {
+    tag = "SENSOR FAULT";
+  } else if (!measurement->primed) {
+    tag = "WARMING UP";
+  } else if (hold) {
+    tag = "DISPLAY HOLD";
+  } else if (measurement->auto_zero) {
