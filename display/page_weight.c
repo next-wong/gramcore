@@ -60,3 +60,11 @@ void page_draw_weight(GcCanvas* canvas, const GcMeasurement* measurement,
     tag = "TARE";
   }
 
+  if (tag != NULL) {
+    const int width = gfx_text_width(tag, 1);
+    int x = (GC_GFX_WIDTH - width) / 2;
+    if (x < 0) {
+      x = 0;
+    }
+    gfx_text(canvas, x, 45, tag, 1);
+  }
