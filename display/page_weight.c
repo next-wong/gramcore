@@ -68,3 +68,4 @@ void page_draw_weight(GcCanvas* canvas, const GcMeasurement* measurement,
     }
     gfx_text(canvas, x, 45, tag, 1);
   }
+}
