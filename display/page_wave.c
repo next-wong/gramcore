@@ -19,3 +19,11 @@ void page_draw_wave(GcCanvas* canvas, const GcMeasurement* measurement,
     return;
   }
 
+  int32_t vmin = history_at(history, 0);
+  int32_t vmax = vmin;
+  for (uint16_t age = 1u; age < count; ++age) {
+    const int32_t value = history_at(history, age);
+    if (value < vmin) {
+      vmin = value;
+    }
+    if (value > vmax) {
