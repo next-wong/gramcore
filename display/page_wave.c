@@ -27,3 +27,11 @@ void page_draw_wave(GcCanvas* canvas, const GcMeasurement* measurement,
       vmin = value;
     }
     if (value > vmax) {
+      vmax = value;
+    }
+  }
+  if (vmax == vmin) {
+    vmax = vmin + 1;
+  }
+  const int64_t span = (int64_t)vmax - (int64_t)vmin;
+
