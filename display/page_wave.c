@@ -35,3 +35,11 @@ void page_draw_wave(GcCanvas* canvas, const GcMeasurement* measurement,
   }
   const int64_t span = (int64_t)vmax - (int64_t)vmin;
 
+  const int graph_top = 8;
+  const int graph_height = 32;
+
+  // Dashed line marks the zero level
+  if (vmin < 0 && vmax > 0) {
+    const int zero_y =
+        graph_top +
+        (int)(((int64_t)vmax * (graph_height - 1)) / span);
