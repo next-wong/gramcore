@@ -49,3 +49,11 @@ void page_draw_wave(GcCanvas* canvas, const GcMeasurement* measurement,
     }
   }
 
+  int prev_x = -1;
+  int prev_y = -1;
+  for (uint16_t i = 0; i < count; ++i) {
+    const uint16_t age = (uint16_t)(count - 1u - i);
+    const int32_t value = history_at(history, age);
+    const int x = (int)((int32_t)i * (GC_GFX_WIDTH - 1) / (count - 1u));
+    const int y =
+        graph_top +
