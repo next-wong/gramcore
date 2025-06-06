@@ -43,3 +43,9 @@ void page_draw_wave(GcCanvas* canvas, const GcMeasurement* measurement,
     const int zero_y =
         graph_top +
         (int)(((int64_t)vmax * (graph_height - 1)) / span);
+    for (int x = 0; x < GC_GFX_WIDTH; x += 4) {
+      gfx_pixel(canvas, x, zero_y, true);
+      gfx_pixel(canvas, x + 1, zero_y, true);
+    }
+  }
+
