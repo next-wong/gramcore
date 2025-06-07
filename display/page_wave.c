@@ -65,3 +65,11 @@ void page_draw_wave(GcCanvas* canvas, const GcMeasurement* measurement,
     }
     prev_x = x;
     prev_y = y;
+  }
+
+  char current_text[16];
+  if (measurement->primed && !measurement->sensor_bad) {
+    format_mass_grams(measurement->mass_mg, current_text, sizeof(current_text));
+  } else {
+    snprintf(current_text, sizeof(current_text), "----.--");
+  }
