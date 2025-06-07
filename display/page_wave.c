@@ -57,3 +57,11 @@ void page_draw_wave(GcCanvas* canvas, const GcMeasurement* measurement,
     const int x = (int)((int32_t)i * (GC_GFX_WIDTH - 1) / (count - 1u));
     const int y =
         graph_top +
+        (int)(((int64_t)(vmax - value) * (graph_height - 1)) / span);
+    if (prev_x >= 0) {
+      gfx_line(canvas, prev_x, prev_y, x, y, true);
+    } else {
+      gfx_pixel(canvas, x, y, true);
+    }
+    prev_x = x;
+    prev_y = y;
