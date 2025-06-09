@@ -73,3 +73,9 @@ void page_draw_wave(GcCanvas* canvas, const GcMeasurement* measurement,
   } else {
     snprintf(current_text, sizeof(current_text), "----.--");
   }
+  gfx_text(canvas, 0, 43, current_text, 2);
+  const int value_width = gfx_text_width(current_text, 2);
+  if (measurement->primed && !measurement->sensor_bad) {
+    gfx_text(canvas, value_width + 2, 43, "G", 2);
+  }
+
