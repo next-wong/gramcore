@@ -79,3 +79,11 @@ void page_draw_wave(GcCanvas* canvas, const GcMeasurement* measurement,
     gfx_text(canvas, value_width + 2, 43, "G", 2);
   }
 
+  char min_text[16];
+  char max_text[16];
+  format_mass_grams(vmin, min_text, sizeof(min_text));
+  format_mass_grams(vmax, max_text, sizeof(max_text));
+  char range_text[40];
+  snprintf(range_text, sizeof(range_text), "MN %s MX %s", min_text, max_text);
+  gfx_text(canvas, 0, 57, range_text, 1);
+}
