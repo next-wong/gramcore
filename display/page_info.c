@@ -9,3 +9,10 @@ static int append_line(GcCanvas* canvas, int y, const char* text) {
   return y + 7;
 }
 
+void page_draw_info(GcCanvas* canvas, const GcMeasurement* measurement,
+                    const ScaleSettings* settings, bool link_on,
+                    uint32_t now_ms) {
+  if (canvas == NULL || measurement == NULL || settings == NULL) {
+    return;
+  }
+
