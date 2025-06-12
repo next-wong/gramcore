@@ -16,3 +16,12 @@ void page_draw_info(GcCanvas* canvas, const GcMeasurement* measurement,
     return;
   }
 
+  page_text_centered(canvas, 0, "DIAGNOSTICS", 2);
+
+  const char* profile = "NORM";
+  if (settings->filter_profile == 0u) {
+    profile = "FAST";
+  } else if (settings->filter_profile == 2u) {
+    profile = "SLOW";
+  }
+
