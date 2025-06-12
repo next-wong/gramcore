@@ -25,3 +25,7 @@ void page_draw_info(GcCanvas* canvas, const GcMeasurement* measurement,
     profile = "SLOW";
   }
 
+  char line[40];
+  char uptime[16];
+  int y = 14;
+
