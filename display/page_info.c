@@ -35,3 +35,11 @@ void page_draw_info(GcCanvas* canvas, const GcMeasurement* measurement,
   snprintf(line, sizeof(line), "FLT %ld", (long)measurement->filtered_raw);
   y = append_line(canvas, y, line);
 
+  snprintf(line, sizeof(line), "ZERO %ld", (long)measurement->zero_offset);
+  y = append_line(canvas, y, line);
+
+  snprintf(line, sizeof(line), "CREEP %s%ld",
+           measurement->creep_delta >= 0 ? "+" : "",
+           (long)measurement->creep_delta);
+  y = append_line(canvas, y, line);
+
