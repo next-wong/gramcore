@@ -29,3 +29,9 @@ void page_draw_info(GcCanvas* canvas, const GcMeasurement* measurement,
   char uptime[16];
   int y = 14;
 
+  snprintf(line, sizeof(line), "RAW %ld", (long)measurement->raw);
+  y = append_line(canvas, y, line);
+
+  snprintf(line, sizeof(line), "FLT %ld", (long)measurement->filtered_raw);
+  y = append_line(canvas, y, line);
+
