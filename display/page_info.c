@@ -43,3 +43,8 @@ void page_draw_info(GcCanvas* canvas, const GcMeasurement* measurement,
            (long)measurement->creep_delta);
   y = append_line(canvas, y, line);
 
+  snprintf(line, sizeof(line), "RATE %luHZ SPS %lu",
+           (unsigned long)measurement->sample_rate_hz,
+           (unsigned long)measurement->sample_count);
+  y = append_line(canvas, y, line);
+
