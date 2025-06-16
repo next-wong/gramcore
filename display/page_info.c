@@ -48,3 +48,7 @@ void page_draw_info(GcCanvas* canvas, const GcMeasurement* measurement,
            (unsigned long)measurement->sample_count);
   y = append_line(canvas, y, line);
 
+  snprintf(line, sizeof(line), "CAL %lu FLT %s",
+           (unsigned long)settings->mg_per_count_q16, profile);
+  y = append_line(canvas, y, line);
+
