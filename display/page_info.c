@@ -52,3 +52,8 @@ void page_draw_info(GcCanvas* canvas, const GcMeasurement* measurement,
            (unsigned long)settings->mg_per_count_q16, profile);
   y = append_line(canvas, y, line);
 
+  format_duration(now_ms / 1000u, uptime, sizeof(uptime));
+  snprintf(line, sizeof(line), "UP %s LNK %s", uptime,
+           link_on ? "ON" : "OFF");
+  (void)append_line(canvas, y, line);
+}
