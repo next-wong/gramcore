@@ -111,3 +111,11 @@ static void handle_keys(uint32_t now_ms) {
     g_settings.stream_enabled = g_settings.stream_enabled != 0u ? 0u : 1u;
   }
 
+  ui_mark_dirty(&g_ui);
+}
+
+void scale_app_init(void) {
+  if (!settings_load(&g_settings)) {
+    settings_save(&g_settings);
+  }
+
