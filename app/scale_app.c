@@ -119,3 +119,10 @@ void scale_app_init(void) {
     settings_save(&g_settings);
   }
 
+  engine_init(&g_engine, &g_settings);
+  loadcell_init();
+  oled_init();
+  ui_init(&g_ui);
+  key_matrix_init();
+  uart_port_init(GC_LINK_BAUDRATE);
+
