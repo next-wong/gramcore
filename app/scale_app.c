@@ -126,3 +126,11 @@ void scale_app_init(void) {
   key_matrix_init();
   uart_port_init(GC_LINK_BAUDRATE);
 
+  GcLinkHooks hooks;
+  hooks.cmd_tare = hook_tare;
+  hooks.cmd_stream = hook_stream;
+  hooks.cmd_profile = hook_profile;
+  hooks.cmd_get_settings = hook_get_settings;
+  hooks.cmd_set_scale = hook_set_scale;
+  link_init(&hooks);
+
