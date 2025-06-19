@@ -142,3 +142,9 @@ void scale_app_init(void) {
   g_last_health_ms = now;
   g_last_led_ms = now;
   g_led_on = false;
+  board_status_led_set(false);
+}
+
+void scale_app_step(void) {
+  const uint32_t now = time_millis();
+
