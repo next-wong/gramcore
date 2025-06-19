@@ -134,3 +134,11 @@ void scale_app_init(void) {
   hooks.cmd_set_scale = hook_set_scale;
   link_init(&hooks);
 
+  const uint32_t now = time_millis();
+  power_manager_init(now);
+  g_last_key_scan_ms = now;
+  g_last_ui_render_ms = 0;
+  g_last_telemetry_ms = now;
+  g_last_health_ms = now;
+  g_last_led_ms = now;
+  g_led_on = false;
