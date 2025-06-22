@@ -148,3 +148,8 @@ void scale_app_init(void) {
 void scale_app_step(void) {
   const uint32_t now = time_millis();
 
+  int32_t raw_sample = 0;
+  if (loadcell_ready() && loadcell_read_raw(&raw_sample)) {
+    engine_process_raw(&g_engine, raw_sample, now);
+  }
+
