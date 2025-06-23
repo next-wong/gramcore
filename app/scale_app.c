@@ -153,3 +153,8 @@ void scale_app_step(void) {
     engine_process_raw(&g_engine, raw_sample, now);
   }
 
+  if ((now - g_last_key_scan_ms) >= GC_KEY_SCAN_INTERVAL_MS) {
+    g_last_key_scan_ms = now;
+    handle_keys(now);
+  }
+
