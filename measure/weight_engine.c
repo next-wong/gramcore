@@ -81,3 +81,11 @@ bool engine_process_raw(GcWeightEngine* engine, int32_t raw, uint32_t now_ms) {
   engine->state.filtered_raw = filtered;
   engine->state.stable = stable;
 
+  if (!engine->state.primed) {
+    if (engine->warmup_left > 0u) {
+      --engine->warmup_left;
+      return false;
+    }
+    zero_tracker_reset(&engine->zero, filtered);
+    history_reset(&engine->history, 0);
+    engine->state.gross_raw = 0;
