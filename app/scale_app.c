@@ -158,3 +158,10 @@ void scale_app_step(void) {
     handle_keys(now);
   }
 
+  link_poll();
+
+  if ((now - g_last_health_ms) >= GC_HEALTH_CHECK_INTERVAL_MS) {
+    g_last_health_ms = now;
+    engine_check_health(&g_engine, now);
+  }
+
