@@ -89,3 +89,12 @@ bool engine_process_raw(GcWeightEngine* engine, int32_t raw, uint32_t now_ms) {
     zero_tracker_reset(&engine->zero, filtered);
     history_reset(&engine->history, 0);
     engine->state.gross_raw = 0;
+    engine->state.zero_offset = filtered;
+    engine->state.mass_mg = 0;
+    engine->state.sample_count = 1u;
+    engine->state.auto_zero = false;
+    engine->state.user_tare = false;
+    engine->state.primed = true;
+    return true;
+  }
+
