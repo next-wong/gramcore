@@ -106,3 +106,11 @@ bool engine_process_raw(GcWeightEngine* engine, int32_t raw, uint32_t now_ms) {
   engine->state.user_tare = engine->zero.user_tare;
   ++engine->state.sample_count;
   engine->state.sample_rate_hz =
+      engine->sample_interval_ms > 0u ? 1000u / engine->sample_interval_ms : 0u;
+  if (engine->state.sample_rate_hz > 200u) {
+    engine->state.sample_rate_hz = 200u;
+  }
+  history_push(&engine->history, engine->state.mass_mg);
+  return true;
+}
+
