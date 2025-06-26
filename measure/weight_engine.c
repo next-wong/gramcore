@@ -114,3 +114,11 @@ bool engine_process_raw(GcWeightEngine* engine, int32_t raw, uint32_t now_ms) {
   return true;
 }
 
+void engine_tare(GcWeightEngine* engine) {
+  if (engine == NULL || !engine->state.primed) {
+    return;
+  }
+  zero_tracker_set_zero(&engine->zero, engine->filter.smoothed);
+  engine->state.gross_raw = 0;
+  engine->state.zero_offset = engine->zero.zero_offset;
+  engine->state.mass_mg = 0;
