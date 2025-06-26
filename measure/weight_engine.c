@@ -98,3 +98,11 @@ bool engine_process_raw(GcWeightEngine* engine, int32_t raw, uint32_t now_ms) {
     return true;
   }
 
+  const int32_t gross = zero_tracker_track(&engine->zero, filtered, stable);
+  engine->state.gross_raw = gross;
+  engine->state.zero_offset = engine->zero.zero_offset;
+  engine->state.mass_mg = raw_to_mg(engine, gross);
+  engine->state.auto_zero = engine->zero.auto_active;
+  engine->state.user_tare = engine->zero.user_tare;
+  ++engine->state.sample_count;
+  engine->state.sample_rate_hz =
