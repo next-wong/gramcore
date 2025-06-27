@@ -122,3 +122,8 @@ void engine_tare(GcWeightEngine* engine) {
   engine->state.gross_raw = 0;
   engine->state.zero_offset = engine->zero.zero_offset;
   engine->state.mass_mg = 0;
+  engine->state.auto_zero = false;
+  engine->state.user_tare = true;
+  history_reset(&engine->history, 0);
+}
+
