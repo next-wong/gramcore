@@ -127,3 +127,11 @@ void engine_tare(GcWeightEngine* engine) {
   history_reset(&engine->history, 0);
 }
 
+void engine_check_health(GcWeightEngine* engine, uint32_t now_ms) {
+  if (engine == NULL) {
+    return;
+  }
+  if (engine->last_sample_ms == 0u) {
+    if (now_ms > GC_SENSOR_STALE_MS) {
+      engine->state.sensor_bad = true;
+    }
