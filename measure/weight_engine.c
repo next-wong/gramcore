@@ -135,3 +135,8 @@ void engine_check_health(GcWeightEngine* engine, uint32_t now_ms) {
     if (now_ms > GC_SENSOR_STALE_MS) {
       engine->state.sensor_bad = true;
     }
+  } else if ((now_ms - engine->last_sample_ms) > GC_SENSOR_STALE_MS) {
+    engine->state.sensor_bad = true;
+  }
+}
+
