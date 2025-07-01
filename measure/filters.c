@@ -78,3 +78,7 @@ int32_t filter_push(GcFilter* filter, int32_t sample, bool* out_stable) {
     return filter->smoothed;
   }
 
+  const int32_t delta = median - filter->smoothed;
+  const int32_t magnitude = delta < 0 ? -delta : delta;
+  filter->last_delta = delta;
+
