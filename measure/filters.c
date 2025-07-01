@@ -72,3 +72,9 @@ int32_t filter_push(GcFilter* filter, int32_t sample, bool* out_stable) {
     filter->last_delta = 0;
     filter->stable_count = 0;
     filter->stable = false;
+    if (out_stable != NULL) {
+      *out_stable = false;
+    }
+    return filter->smoothed;
+  }
+
