@@ -82,3 +82,9 @@ int32_t filter_push(GcFilter* filter, int32_t sample, bool* out_stable) {
   const int32_t magnitude = delta < 0 ? -delta : delta;
   filter->last_delta = delta;
 
+  uint32_t alpha = filter->alpha_q16;
+  if (magnitude > GC_FILTER_JUMP_COUNTS) {
+    alpha = GC_FILTER_JUMP_ALPHA_Q16;
+    filter->stable_count = 0;
+  }
+
