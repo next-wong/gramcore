@@ -88,3 +88,11 @@ int32_t filter_push(GcFilter* filter, int32_t sample, bool* out_stable) {
     filter->stable_count = 0;
   }
 
+  const int32_t step = (int32_t)(((int64_t)delta * alpha) >> 16);
+  filter->smoothed += step;
+
+  if (magnitude <= GC_FILTER_STABLE_TOL_COUNTS) {
+    if (filter->stable_count < 0xFFFFu) {
+      ++filter->stable_count;
+    }
+  } else {
