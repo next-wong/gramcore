@@ -42,3 +42,9 @@ For detailed wiring and precautions, see `docs/hardware.md`.
 
 ## Build and Flash
 
+Prerequisites:
+
+1. A RISC-V cross-compilation toolchain (for example the toolchain bundled with MounRiver, usually prefixed `riscv-none-embed-`; other toolchains can be used by overriding with `TOOL_PREFIX=riscv-none-elf-`).
+2. The CH32V103 firmware library SDK, including the `Core/`, `Peripheral/`, `Startup/`, `Debug/` directories and linker script.
+3. The flashing tool `wchisp` (optional, only needed for `make flash`).
+
