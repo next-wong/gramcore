@@ -96,3 +96,11 @@ int32_t filter_push(GcFilter* filter, int32_t sample, bool* out_stable) {
       ++filter->stable_count;
     }
   } else {
+    filter->stable_count = 0;
+  }
+
+  filter->stable = filter->stable_count >= GC_FILTER_STABLE_SAMPLE_COUNT;
+  if (out_stable != NULL) {
+    *out_stable = filter->stable;
+  }
+  return filter->smoothed;
