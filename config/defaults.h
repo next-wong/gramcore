@@ -39,3 +39,7 @@
 #define GC_AUTO_OFF_MS 300000u
 #define GC_POWER_KEY_HOLD_MS 1500u
 
+// Weight display and calibration range
+#define GC_MASS_DISPLAY_LIMIT_MG 99999900
+
+#endif
