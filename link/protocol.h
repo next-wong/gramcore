@@ -27,3 +27,10 @@ typedef enum {
   GC_STATUS_NOT_READY = 3
 } GcStatus;
 
+typedef struct {
+  uint8_t type;
+  uint8_t seq;
+  uint8_t length;
+  uint8_t payload[GC_LINK_FRAME_MAX_PAYLOAD];
+} GcFrame;
+
