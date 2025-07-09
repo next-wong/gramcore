@@ -18,3 +18,12 @@ typedef enum {
   GC_MSG_CMD_SET_SCALE = 0x06,
   GC_MSG_RESPONSE = 0x80,
   GC_MSG_TELEMETRY = 0x81
+} GcMessageType;
+
+typedef enum {
+  GC_STATUS_OK = 0,
+  GC_STATUS_BAD_ARG = 1,
+  GC_STATUS_STORAGE_ERROR = 2,
+  GC_STATUS_NOT_READY = 3
+} GcStatus;
+
