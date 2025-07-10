@@ -34,3 +34,11 @@ typedef struct {
   uint8_t payload[GC_LINK_FRAME_MAX_PAYLOAD];
 } GcFrame;
 
+typedef struct {
+  uint8_t stage;
+  uint8_t type;
+  uint8_t seq;
+  uint8_t length;
+  uint8_t index;
+  uint8_t crc;
+  uint8_t payload[GC_LINK_FRAME_MAX_PAYLOAD];
