@@ -42,3 +42,7 @@ typedef struct {
   uint8_t index;
   uint8_t crc;
   uint8_t payload[GC_LINK_FRAME_MAX_PAYLOAD];
+} GcFrameParser;
+
+void protocol_parser_init(GcFrameParser* parser);
+
