@@ -46,3 +46,7 @@ typedef struct {
 
 void protocol_parser_init(GcFrameParser* parser);
 
+// Parse byte by byte; returns true when a complete, CRC-valid frame is received
+bool protocol_parse_byte(GcFrameParser* parser, uint8_t byte,
+                         GcFrame* out_frame);
+
