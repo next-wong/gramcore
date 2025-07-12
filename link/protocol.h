@@ -50,3 +50,7 @@ void protocol_parser_init(GcFrameParser* parser);
 bool protocol_parse_byte(GcFrameParser* parser, uint8_t byte,
                          GcFrame* out_frame);
 
+// Returns the total encoded length, or 0 if capacity is insufficient
+uint32_t protocol_encode(uint8_t* out, uint32_t capacity, uint8_t type,
+                         uint8_t seq, const uint8_t* payload, uint8_t length);
+
