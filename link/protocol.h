@@ -54,3 +54,12 @@ bool protocol_parse_byte(GcFrameParser* parser, uint8_t byte,
 uint32_t protocol_encode(uint8_t* out, uint32_t capacity, uint8_t type,
                          uint8_t seq, const uint8_t* payload, uint8_t length);
 
+uint8_t protocol_crc8(const uint8_t* data, uint32_t length);
+
+void protocol_put_u16(uint8_t* dst, uint16_t value);
+uint16_t protocol_get_u16(const uint8_t* src);
+void protocol_put_u32(uint8_t* dst, uint32_t value);
+uint32_t protocol_get_u32(const uint8_t* src);
+void protocol_put_i32(uint8_t* dst, int32_t value);
+int32_t protocol_get_i32(const uint8_t* src);
+
