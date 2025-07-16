@@ -11,3 +11,7 @@ static uint8_t crc8_update(uint8_t crc, uint8_t byte) {
     } else {
       crc = (uint8_t)(crc << 1);
     }
+  }
+  return crc;
+}
+
