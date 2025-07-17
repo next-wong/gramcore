@@ -15,3 +15,11 @@ static uint8_t crc8_update(uint8_t crc, uint8_t byte) {
   return crc;
 }
 
+uint8_t protocol_crc8(const uint8_t* data, uint32_t length) {
+  uint8_t crc = 0;
+  for (uint32_t i = 0; i < length; ++i) {
+    crc = crc8_update(crc, data[i]);
+  }
+  return crc;
+}
+
