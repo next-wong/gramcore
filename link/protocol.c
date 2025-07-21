@@ -23,3 +23,9 @@ uint8_t protocol_crc8(const uint8_t* data, uint32_t length) {
   return crc;
 }
 
+void protocol_parser_init(GcFrameParser* parser) {
+  if (parser != NULL) {
+    memset(parser, 0, sizeof(*parser));
+  }
+}
+
