@@ -29,3 +29,9 @@ void protocol_parser_init(GcFrameParser* parser) {
   }
 }
 
+bool protocol_parse_byte(GcFrameParser* parser, uint8_t byte,
+                         GcFrame* out_frame) {
+  if (parser == NULL) {
+    return false;
+  }
+
