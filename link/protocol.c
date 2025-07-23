@@ -35,3 +35,11 @@ bool protocol_parse_byte(GcFrameParser* parser, uint8_t byte,
     return false;
   }
 
+  switch (parser->stage) {
+    case 0:
+      if (byte == GC_FRAME_SOF0) {
+        parser->stage = 1;
+      }
+      break;
+    case 1:
+      if (byte == GC_FRAME_SOF1) {
