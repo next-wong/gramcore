@@ -51,3 +51,11 @@ bool protocol_parse_byte(GcFrameParser* parser, uint8_t byte,
     case 2:
       parser->type = byte;
       parser->crc = crc8_update(0, byte);
+      parser->stage = 3;
+      break;
+    case 3:
+      parser->seq = byte;
+      parser->crc = crc8_update(parser->crc, byte);
+      parser->stage = 4;
+      break;
+    case 4:
