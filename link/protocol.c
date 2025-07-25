@@ -67,3 +67,11 @@ bool protocol_parse_byte(GcFrameParser* parser, uint8_t byte,
       parser->index = 0;
       parser->crc = crc8_update(parser->crc, byte);
       parser->stage = (byte == 0u) ? 6u : 5u;
+      break;
+    case 5:
+      parser->payload[parser->index++] = byte;
+      parser->crc = crc8_update(parser->crc, byte);
+      if (parser->index >= parser->length) {
+        parser->stage = 6;
+      }
+      break;
