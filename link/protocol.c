@@ -59,3 +59,11 @@ bool protocol_parse_byte(GcFrameParser* parser, uint8_t byte,
       parser->stage = 4;
       break;
     case 4:
+      if (byte > GC_LINK_FRAME_MAX_PAYLOAD) {
+        parser->stage = 0;
+        break;
+      }
+      parser->length = byte;
+      parser->index = 0;
+      parser->crc = crc8_update(parser->crc, byte);
+      parser->stage = (byte == 0u) ? 6u : 5u;
