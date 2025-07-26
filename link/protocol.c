@@ -75,3 +75,11 @@ bool protocol_parse_byte(GcFrameParser* parser, uint8_t byte,
         parser->stage = 6;
       }
       break;
+    case 6:
+      parser->stage = 0;
+      if (byte != parser->crc) {
+        break;
+      }
+      if (out_frame != NULL) {
+        out_frame->type = parser->type;
+        out_frame->seq = parser->seq;
