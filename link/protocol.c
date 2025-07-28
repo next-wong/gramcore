@@ -91,3 +91,8 @@ bool protocol_parse_byte(GcFrameParser* parser, uint8_t byte,
       return true;
     default:
       parser->stage = 0;
+      break;
+  }
+  return false;
+}
+
