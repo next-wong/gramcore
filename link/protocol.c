@@ -83,3 +83,11 @@ bool protocol_parse_byte(GcFrameParser* parser, uint8_t byte,
       if (out_frame != NULL) {
         out_frame->type = parser->type;
         out_frame->seq = parser->seq;
+        out_frame->length = parser->length;
+        if (parser->length > 0u) {
+          memcpy(out_frame->payload, parser->payload, parser->length);
+        }
+      }
+      return true;
+    default:
+      parser->stage = 0;
