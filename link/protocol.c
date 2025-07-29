@@ -104,3 +104,11 @@ uint32_t protocol_encode(uint8_t* out, uint32_t capacity, uint8_t type,
   const uint32_t total = GC_FRAME_OVERHEAD + (uint32_t)length;
   if (capacity < total) {
     return 0;
+  }
+
+  out[0] = GC_FRAME_SOF0;
+  out[1] = GC_FRAME_SOF1;
+  out[2] = type;
+  out[3] = seq;
+  out[4] = length;
+  if (length > 0u && payload != NULL) {
