@@ -112,3 +112,9 @@ uint32_t protocol_encode(uint8_t* out, uint32_t capacity, uint8_t type,
   out[3] = seq;
   out[4] = length;
   if (length > 0u && payload != NULL) {
+    memcpy(&out[5], payload, length);
+  }
+  out[5u + length] = protocol_crc8(&out[2], 3u + (uint32_t)length);
+  return total;
+}
+
