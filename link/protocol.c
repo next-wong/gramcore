@@ -96,3 +96,11 @@ bool protocol_parse_byte(GcFrameParser* parser, uint8_t byte,
   return false;
 }
 
+uint32_t protocol_encode(uint8_t* out, uint32_t capacity, uint8_t type,
+                         uint8_t seq, const uint8_t* payload, uint8_t length) {
+  if (out == NULL || length > GC_LINK_FRAME_MAX_PAYLOAD) {
+    return 0;
+  }
+  const uint32_t total = GC_FRAME_OVERHEAD + (uint32_t)length;
+  if (capacity < total) {
+    return 0;
