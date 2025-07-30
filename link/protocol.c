@@ -118,3 +118,8 @@ uint32_t protocol_encode(uint8_t* out, uint32_t capacity, uint8_t type,
   return total;
 }
 
+void protocol_put_u16(uint8_t* dst, uint16_t value) {
+  dst[0] = (uint8_t)(value & 0xFFu);
+  dst[1] = (uint8_t)((value >> 8) & 0xFFu);
+}
+
