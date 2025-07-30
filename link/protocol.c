@@ -123,3 +123,7 @@ void protocol_put_u16(uint8_t* dst, uint16_t value) {
   dst[1] = (uint8_t)((value >> 8) & 0xFFu);
 }
 
+uint16_t protocol_get_u16(const uint8_t* src) {
+  return (uint16_t)((uint16_t)src[0] | ((uint16_t)src[1] << 8));
+}
+
