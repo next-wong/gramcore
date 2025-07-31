@@ -127,3 +127,10 @@ uint16_t protocol_get_u16(const uint8_t* src) {
   return (uint16_t)((uint16_t)src[0] | ((uint16_t)src[1] << 8));
 }
 
+void protocol_put_u32(uint8_t* dst, uint32_t value) {
+  dst[0] = (uint8_t)(value & 0xFFu);
+  dst[1] = (uint8_t)((value >> 8) & 0xFFu);
+  dst[2] = (uint8_t)((value >> 16) & 0xFFu);
+  dst[3] = (uint8_t)((value >> 24) & 0xFFu);
+}
+
