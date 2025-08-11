@@ -16,3 +16,9 @@ typedef struct {
   uint8_t (*cmd_set_scale)(uint32_t mg_per_count_q16);
 } GcLinkHooks;
 
+void link_init(const GcLinkHooks* hooks);
+void link_poll(void);
+
+void link_send_telemetry(const GcMeasurement* measurement,
+                         const ScaleSettings* settings, bool hold);
+
