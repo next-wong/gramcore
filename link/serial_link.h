@@ -22,3 +22,4 @@ void link_poll(void);
 void link_send_telemetry(const GcMeasurement* measurement,
                          const ScaleSettings* settings, bool hold);
 
+#endif
