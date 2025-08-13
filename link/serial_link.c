@@ -7,3 +7,7 @@
 #include "protocol.h"
 #include "uart_port.h"
 
+static GcLinkHooks g_hooks;
+static GcFrameParser g_parser;
+static uint8_t g_tx_seq = 0;
+
