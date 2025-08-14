@@ -11,3 +11,12 @@ static GcLinkHooks g_hooks;
 static GcFrameParser g_parser;
 static uint8_t g_tx_seq = 0;
 
+static void send_frame(uint8_t type, const uint8_t* payload, uint8_t length) {
+  uint8_t buffer[GC_FRAME_OVERHEAD + GC_LINK_FRAME_MAX_PAYLOAD];
+  const uint32_t size =
+      protocol_encode(buffer, sizeof(buffer), type, g_tx_seq++, payload, length);
+  if (size > 0u) {
+    uart_port_write(buffer, size);
+  }
+}
+
