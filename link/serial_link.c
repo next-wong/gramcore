@@ -20,3 +20,11 @@ static void send_frame(uint8_t type, const uint8_t* payload, uint8_t length) {
   }
 }
 
+static void send_response(uint8_t command, uint8_t status, const uint8_t* data,
+                          uint8_t data_length) {
+  uint8_t payload[GC_LINK_FRAME_MAX_PAYLOAD];
+  if ((uint32_t)data_length + 2u > sizeof(payload)) {
+    data_length = (uint8_t)(sizeof(payload) - 2u);
+  }
+  payload[0] = command;
+  payload[1] = status;
