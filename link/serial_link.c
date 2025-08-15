@@ -28,3 +28,9 @@ static void send_response(uint8_t command, uint8_t status, const uint8_t* data,
   }
   payload[0] = command;
   payload[1] = status;
+  if (data_length > 0u && data != NULL) {
+    memcpy(&payload[2], data, data_length);
+  }
+  send_frame(GC_MSG_RESPONSE, payload, (uint8_t)(data_length + 2u));
+}
+
