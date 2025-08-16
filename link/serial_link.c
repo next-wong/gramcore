@@ -34,3 +34,12 @@ static void send_response(uint8_t command, uint8_t status, const uint8_t* data,
   send_frame(GC_MSG_RESPONSE, payload, (uint8_t)(data_length + 2u));
 }
 
+static void handle_command(const GcFrame* frame) {
+  switch (frame->type) {
+    case GC_MSG_CMD_TARE:
+      if (g_hooks.cmd_tare != NULL) {
+        g_hooks.cmd_tare();
+      }
+      send_response(frame->type, GC_STATUS_OK, NULL, 0);
+      break;
+
