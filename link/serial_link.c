@@ -43,3 +43,11 @@ static void handle_command(const GcFrame* frame) {
       send_response(frame->type, GC_STATUS_OK, NULL, 0);
       break;
 
+    case GC_MSG_CMD_STREAM: {
+      if (frame->length < 1u) {
+        send_response(frame->type, GC_STATUS_BAD_ARG, NULL, 0);
+        break;
+      }
+      const uint8_t enable = frame->payload[0] != 0u ? 1u : 0u;
+      if (g_hooks.cmd_stream != NULL) {
+        g_hooks.cmd_stream(enable);
