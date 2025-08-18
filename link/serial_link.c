@@ -56,3 +56,11 @@ static void handle_command(const GcFrame* frame) {
       break;
     }
 
+    case GC_MSG_CMD_PROFILE: {
+      if (frame->length < 1u || frame->payload[0] >= 3u) {
+        send_response(frame->type, GC_STATUS_BAD_ARG, NULL, 0);
+        break;
+      }
+      if (g_hooks.cmd_profile != NULL) {
+        g_hooks.cmd_profile(frame->payload[0]);
+      }
