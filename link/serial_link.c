@@ -64,3 +64,7 @@ static void handle_command(const GcFrame* frame) {
       if (g_hooks.cmd_profile != NULL) {
         g_hooks.cmd_profile(frame->payload[0]);
       }
+      send_response(frame->type, GC_STATUS_OK, NULL, 0);
+      break;
+    }
+
