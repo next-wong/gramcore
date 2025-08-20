@@ -76,3 +76,8 @@ static void handle_command(const GcFrame* frame) {
         status = g_hooks.cmd_get_settings(data, &length);
       } else {
         status = GC_STATUS_BAD_ARG;
+      }
+      send_response(frame->type, status, data, length);
+      break;
+    }
+
