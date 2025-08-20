@@ -68,3 +68,11 @@ static void handle_command(const GcFrame* frame) {
       break;
     }
 
+    case GC_MSG_CMD_GET_SETTINGS: {
+      uint8_t data[24];
+      uint8_t length = 0;
+      uint8_t status = GC_STATUS_OK;
+      if (g_hooks.cmd_get_settings != NULL) {
+        status = g_hooks.cmd_get_settings(data, &length);
+      } else {
+        status = GC_STATUS_BAD_ARG;
