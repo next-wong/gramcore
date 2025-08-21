@@ -81,3 +81,11 @@ static void handle_command(const GcFrame* frame) {
       break;
     }
 
+    case GC_MSG_CMD_SET_SCALE: {
+      if (frame->length < 4u) {
+        send_response(frame->type, GC_STATUS_BAD_ARG, NULL, 0);
+        break;
+      }
+      const uint32_t mg_per_count_q16 = protocol_get_u32(frame->payload);
+      uint8_t status = GC_STATUS_BAD_ARG;
+      if (g_hooks.cmd_set_scale != NULL) {
