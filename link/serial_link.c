@@ -95,3 +95,9 @@ static void handle_command(const GcFrame* frame) {
       break;
     }
 
+    default:
+      send_response(frame->type, GC_STATUS_BAD_ARG, NULL, 0);
+      break;
+  }
+}
+
