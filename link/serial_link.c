@@ -110,3 +110,11 @@ void link_init(const GcLinkHooks* hooks) {
   g_tx_seq = 0;
 }
 
+void link_poll(void) {
+  uint8_t byte = 0;
+  GcFrame frame;
+  while (uart_port_read(&byte)) {
+    if (protocol_parse_byte(&g_parser, byte, &frame)) {
+      handle_command(&frame);
+    }
+  }
