@@ -118,3 +118,11 @@ void link_poll(void) {
       handle_command(&frame);
     }
   }
+}
+
+void link_send_telemetry(const GcMeasurement* measurement,
+                         const ScaleSettings* settings, bool hold) {
+  if (measurement == NULL || settings == NULL) {
+    return;
+  }
+
