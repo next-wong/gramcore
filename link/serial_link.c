@@ -101,3 +101,12 @@ static void handle_command(const GcFrame* frame) {
   }
 }
 
+void link_init(const GcLinkHooks* hooks) {
+  memset(&g_hooks, 0, sizeof(g_hooks));
+  if (hooks != NULL) {
+    g_hooks = *hooks;
+  }
+  protocol_parser_init(&g_parser);
+  g_tx_seq = 0;
+}
+
