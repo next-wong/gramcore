@@ -126,3 +126,11 @@ void link_send_telemetry(const GcMeasurement* measurement,
     return;
   }
 
+  uint8_t flags = 0;
+  if (measurement->stable) {
+    flags |= 0x01u;
+  }
+  if (measurement->auto_zero) {
+    flags |= 0x02u;
+  }
+  if (measurement->user_tare) {
