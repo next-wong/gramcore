@@ -134,3 +134,11 @@ void link_send_telemetry(const GcMeasurement* measurement,
     flags |= 0x02u;
   }
   if (measurement->user_tare) {
+    flags |= 0x04u;
+  }
+  if (hold) {
+    flags |= 0x08u;
+  }
+  if (measurement->sensor_bad) {
+    flags |= 0x10u;
+  }
