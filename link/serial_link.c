@@ -142,3 +142,7 @@ void link_send_telemetry(const GcMeasurement* measurement,
   if (measurement->sensor_bad) {
     flags |= 0x10u;
   }
+  if (measurement->primed) {
+    flags |= 0x20u;
+  }
+
