@@ -15,3 +15,11 @@ MSG_CMD_SET_SCALE = 0x06
 MSG_RESPONSE = 0x80
 MSG_TELEMETRY = 0x81
 
+STATUS_NAMES = {
+    0: "OK",
+    1: "BAD_ARG",
+    2: "STORAGE_ERROR",
+    3: "NOT_READY",
+}
+
+
