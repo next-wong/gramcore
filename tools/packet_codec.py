@@ -23,3 +23,11 @@ STATUS_NAMES = {
 }
 
 
+def crc8(data):
+    crc = 0
+    for value in data:
+        crc ^= value
+        for _ in range(8):
+            if crc & 0x80:
+                crc = ((crc << 1) ^ 0x07) & 0xFF
+            else:
