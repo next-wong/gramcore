@@ -31,3 +31,7 @@ def crc8(data):
             if crc & 0x80:
                 crc = ((crc << 1) ^ 0x07) & 0xFF
             else:
+                crc = (crc << 1) & 0xFF
+    return crc
+
+
