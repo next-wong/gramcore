@@ -43,3 +43,7 @@ def encode_frame(msg_type, seq, payload=b""):
     return bytes([SOF0, SOF1]) + body + bytes([crc8(body)])
 
 
+def cmd_tare(seq):
+    return encode_frame(MSG_CMD_TARE, seq)
+
+
