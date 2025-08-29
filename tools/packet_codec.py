@@ -47,3 +47,7 @@ def cmd_tare(seq):
     return encode_frame(MSG_CMD_TARE, seq)
 
 
+def cmd_stream(seq, enabled):
+    return encode_frame(MSG_CMD_STREAM, seq, bytes([1 if enabled else 0]))
+
+
