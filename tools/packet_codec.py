@@ -35,3 +35,11 @@ def crc8(data):
     return crc
 
 
+def encode_frame(msg_type, seq, payload=b""):
+    payload = bytes(payload)
+    if len(payload) > MAX_PAYLOAD:
+        raise ValueError("payload too long")
+    body = bytes([msg_type, seq, len(payload)]) + payload
+    return bytes([SOF0, SOF1]) + body + bytes([crc8(body)])
+
+
