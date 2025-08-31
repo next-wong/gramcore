@@ -57,3 +57,7 @@ def cmd_profile(seq, profile):
     return encode_frame(MSG_CMD_PROFILE, seq, bytes([profile]))
 
 
+def cmd_get_settings(seq):
+    return encode_frame(MSG_CMD_GET_SETTINGS, seq)
+
+
