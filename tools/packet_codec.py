@@ -51,3 +51,9 @@ def cmd_stream(seq, enabled):
     return encode_frame(MSG_CMD_STREAM, seq, bytes([1 if enabled else 0]))
 
 
+def cmd_profile(seq, profile):
+    if profile not in (0, 1, 2):
+        raise ValueError("profile must be 0, 1 or 2")
+    return encode_frame(MSG_CMD_PROFILE, seq, bytes([profile]))
+
+
