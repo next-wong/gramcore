@@ -61,3 +61,7 @@ def cmd_get_settings(seq):
     return encode_frame(MSG_CMD_GET_SETTINGS, seq)
 
 
+def cmd_set_scale(seq, mg_per_count_q16):
+    return encode_frame(MSG_CMD_SET_SCALE, seq, struct.pack("<I", mg_per_count_q16 & 0xFFFFFFFF))
+
+
