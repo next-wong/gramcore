@@ -25,3 +25,7 @@
 #define GC_LINK_RX_RING_SIZE 128u
 #define GC_LINK_FRAME_MAX_PAYLOAD 32u
 
+// Waveform history depth (matches the display page)
+#define GC_HISTORY_DEPTH 128u
+
+#endif
