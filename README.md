@@ -48,3 +48,10 @@ Prerequisites:
 2. The CH32V103 firmware library SDK, including the `Core/`, `Peripheral/`, `Startup/`, `Debug/` directories and linker script.
 3. The flashing tool `wchisp` (optional, only needed for `make flash`).
 
+Build commands:
+
+```sh
+make SDK_ROOT=/path/to/ch32v103_sdk TOOL_PREFIX=riscv-none-embed-
+make SDK_ROOT=/path/to/ch32v103_sdk TOOL_PREFIX=riscv-none-embed- flash
+```
+
