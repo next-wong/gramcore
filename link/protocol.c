@@ -139,3 +139,7 @@ uint32_t protocol_get_u32(const uint8_t* src) {
          ((uint32_t)src[2] << 16) | ((uint32_t)src[3] << 24);
 }
 
+void protocol_put_i32(uint8_t* dst, int32_t value) {
+  protocol_put_u32(dst, (uint32_t)value);
+}
+
