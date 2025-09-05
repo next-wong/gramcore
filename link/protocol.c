@@ -143,3 +143,6 @@ void protocol_put_i32(uint8_t* dst, int32_t value) {
   protocol_put_u32(dst, (uint32_t)value);
 }
 
+int32_t protocol_get_i32(const uint8_t* src) {
+  return (int32_t)protocol_get_u32(src);
+}
