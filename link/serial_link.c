@@ -146,3 +146,11 @@ void link_send_telemetry(const GcMeasurement* measurement,
     flags |= 0x20u;
   }
 
+  uint8_t payload[GC_LINK_FRAME_MAX_PAYLOAD];
+  payload[0] = flags;
+  payload[1] = settings->filter_profile;
+  protocol_put_i32(&payload[2], measurement->mass_mg);
+  protocol_put_i32(&payload[6], measurement->raw);
+  protocol_put_i32(&payload[10], measurement->filtered_raw);
+  protocol_put_i32(&payload[14], measurement->creep_delta);
+  protocol_put_i32(&payload[18], measurement->gross_raw);
