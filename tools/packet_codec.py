@@ -65,3 +65,11 @@ def cmd_set_scale(seq, mg_per_count_q16):
     return encode_frame(MSG_CMD_SET_SCALE, seq, struct.pack("<I", mg_per_count_q16 & 0xFFFFFFFF))
 
 
+class FrameParser:
+    """Incremental byte parser matching firmware/protocol.c."""
+
+    def __init__(self):
+        self.stage = 0
+        self.msg_type = 0
+        self.seq = 0
+        self.length = 0
