@@ -154,3 +154,7 @@ void link_send_telemetry(const GcMeasurement* measurement,
   protocol_put_i32(&payload[10], measurement->filtered_raw);
   protocol_put_i32(&payload[14], measurement->creep_delta);
   protocol_put_i32(&payload[18], measurement->gross_raw);
+  protocol_put_i32(&payload[22], measurement->zero_offset);
+  protocol_put_u16(&payload[26], (uint16_t)measurement->sample_rate_hz);
+  protocol_put_u32(&payload[28], measurement->sample_count);
+
