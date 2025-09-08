@@ -158,3 +158,5 @@ void link_send_telemetry(const GcMeasurement* measurement,
   protocol_put_u16(&payload[26], (uint16_t)measurement->sample_rate_hz);
   protocol_put_u32(&payload[28], measurement->sample_count);
 
+  send_frame(GC_MSG_TELEMETRY, payload, (uint8_t)sizeof(payload));
+}
