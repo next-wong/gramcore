@@ -73,3 +73,11 @@ class FrameParser:
         self.msg_type = 0
         self.seq = 0
         self.length = 0
+        self.payload = bytearray()
+        self.crc = 0
+
+    def feed(self, data):
+        frames = []
+        for byte in bytes(data):
+            frame = self._feed_byte(byte)
+            if frame is not None:
