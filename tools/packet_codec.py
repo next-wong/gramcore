@@ -81,3 +81,11 @@ class FrameParser:
         for byte in bytes(data):
             frame = self._feed_byte(byte)
             if frame is not None:
+                frames.append(frame)
+        return frames
+
+    def _feed_byte(self, byte):
+        if self.stage == 0:
+            if byte == SOF0:
+                self.stage = 1
+        elif self.stage == 1:
