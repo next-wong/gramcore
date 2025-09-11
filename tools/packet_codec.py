@@ -89,3 +89,11 @@ class FrameParser:
             if byte == SOF0:
                 self.stage = 1
         elif self.stage == 1:
+            if byte == SOF1:
+                self.stage = 2
+            elif byte != SOF0:
+                self.stage = 0
+        elif self.stage == 2:
+            self.msg_type = byte
+            self.crc = _crc8_update(0, byte)
+            self.stage = 3
