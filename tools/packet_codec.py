@@ -105,3 +105,11 @@ class FrameParser:
             if byte > MAX_PAYLOAD:
                 self.stage = 0
                 return None
+            self.length = byte
+            self.payload = bytearray()
+            self.crc = _crc8_update(self.crc, byte)
+            self.stage = 6 if byte == 0 else 5
+        elif self.stage == 5:
+            self.payload.append(byte)
+            self.crc = _crc8_update(self.crc, byte)
+            if len(self.payload) >= self.length:
