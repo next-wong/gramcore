@@ -97,3 +97,11 @@ class FrameParser:
             self.msg_type = byte
             self.crc = _crc8_update(0, byte)
             self.stage = 3
+        elif self.stage == 3:
+            self.seq = byte
+            self.crc = _crc8_update(self.crc, byte)
+            self.stage = 4
+        elif self.stage == 4:
+            if byte > MAX_PAYLOAD:
+                self.stage = 0
+                return None
