@@ -121,3 +121,7 @@ class FrameParser:
                     "type": self.msg_type,
                     "seq": self.seq,
                     "payload": bytes(self.payload),
+                }
+        return None
+
+
