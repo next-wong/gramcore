@@ -113,3 +113,11 @@ class FrameParser:
             self.payload.append(byte)
             self.crc = _crc8_update(self.crc, byte)
             if len(self.payload) >= self.length:
+                self.stage = 6
+        elif self.stage == 6:
+            self.stage = 0
+            if byte == self.crc:
+                return {
+                    "type": self.msg_type,
+                    "seq": self.seq,
+                    "payload": bytes(self.payload),
