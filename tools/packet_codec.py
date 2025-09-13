@@ -143,3 +143,11 @@ def decode_telemetry(payload):
     mass_mg, raw, filtered, creep, gross, zero = struct.unpack_from("<iiiiii", payload, 2)
     rate, count = struct.unpack_from("<HI", payload, 26)
     return {
+        "flags": flags,
+        "profile": profile,
+        "mass_mg": mass_mg,
+        "mass_g": mass_mg / 1000.0,
+        "raw": raw,
+        "filtered": filtered,
+        "creep": creep,
+        "gross": gross,
