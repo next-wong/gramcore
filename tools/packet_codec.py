@@ -135,3 +135,11 @@ def _crc8_update(crc, byte):
     return crc
 
 
+def decode_telemetry(payload):
+    if len(payload) < 32:
+        raise ValueError("telemetry payload too short")
+    flags = payload[0]
+    profile = payload[1]
+    mass_mg, raw, filtered, creep, gross, zero = struct.unpack_from("<iiiiii", payload, 2)
+    rate, count = struct.unpack_from("<HI", payload, 26)
+    return {
