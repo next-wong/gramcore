@@ -159,3 +159,7 @@ def decode_telemetry(payload):
         "user_tare": bool(flags & 0x04),
         "hold": bool(flags & 0x08),
         "sensor_bad": bool(flags & 0x10),
+        "primed": bool(flags & 0x20),
+    }
+
+
