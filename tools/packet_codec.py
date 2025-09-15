@@ -163,3 +163,11 @@ def decode_telemetry(payload):
     }
 
 
+def decode_settings(data):
+    if len(data) < 22:
+        raise ValueError("settings payload too short")
+    values = struct.unpack_from("<IIIII", data, 0)
+    return {
+        "mg_per_count_q16": values[0],
+        "creep_k1_q16": values[1],
+        "creep_k2_q16": values[2],
