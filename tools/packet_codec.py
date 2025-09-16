@@ -171,3 +171,8 @@ def decode_settings(data):
         "mg_per_count_q16": values[0],
         "creep_k1_q16": values[1],
         "creep_k2_q16": values[2],
+        "creep_alpha1_q16": values[3],
+        "creep_alpha2_q16": values[4],
+        "filter_profile": data[20],
+        "stream_enabled": data[21],
+    }
