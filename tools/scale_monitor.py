@@ -7,3 +7,11 @@ import csv
 import sys
 import time
 
+import packet_codec as codec
+
+
+def make_serial_port(port, baud):
+    try:
+        import serial  # type: ignore
+    except ImportError as exc:
+        raise SystemExit("pyserial is required to access the serial port: python -m pip install pyserial") from exc
