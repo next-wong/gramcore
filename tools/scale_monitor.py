@@ -23,3 +23,11 @@ def format_flags(info):
     if info["stable"]:
         names.append("STABLE")
     else:
+        names.append("MOVE")
+    if not info["primed"]:
+        names.append("INIT")
+    if info["user_tare"]:
+        names.append("TARE")
+    if info["auto_zero"]:
+        names.append("AUTO0")
+    if info["hold"]:
