@@ -15,3 +15,11 @@ def make_serial_port(port, baud):
         import serial  # type: ignore
     except ImportError as exc:
         raise SystemExit("pyserial is required to access the serial port: python -m pip install pyserial") from exc
+    return serial.Serial(port, baud, timeout=0.05)
+
+
+def format_flags(info):
+    names = []
+    if info["stable"]:
+        names.append("STABLE")
+    else:
