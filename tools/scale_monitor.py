@@ -31,3 +31,9 @@ def format_flags(info):
     if info["auto_zero"]:
         names.append("AUTO0")
     if info["hold"]:
+        names.append("HOLD")
+    if info["sensor_bad"]:
+        names.append("NOADC")
+    return " ".join(names)
+
+
