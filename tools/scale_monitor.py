@@ -37,3 +37,11 @@ def format_flags(info):
     return " ".join(names)
 
 
+def write_csv_row(writer, info, host_time):
+    writer.writerow([
+        f"{host_time:.3f}",
+        info["mass_mg"],
+        f"{info['mass_g']:.3f}",
+        info["raw"],
+        info["filtered"],
+        info["creep"],
