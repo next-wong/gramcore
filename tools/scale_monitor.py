@@ -66,3 +66,9 @@ def draw_ascii(values, mass_g):
     span = max(high - low, 1.0)
     width = 40
     position = int((mass_g - low) / span * (width - 1))
+    position = max(0, min(width - 1, position))
+    line = ["-"] * width
+    line[position] = "*"
+    print("    [{:.2f} .. {:.2f}] |{}|".format(low, high, "".join(line)))
+
+
