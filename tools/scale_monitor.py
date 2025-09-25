@@ -53,3 +53,8 @@ def write_csv_row(writer, info, host_time):
         int(info["auto_zero"]),
         int(info["user_tare"]),
         int(info["hold"]),
+        int(info["sensor_bad"]),
+        info["profile"],
+    ])
+
+
