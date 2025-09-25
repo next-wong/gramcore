@@ -58,3 +58,11 @@ def write_csv_row(writer, info, host_time):
     ])
 
 
+def draw_ascii(values, mass_g):
+    if not values:
+        return
+    low = min(values)
+    high = max(values)
+    span = max(high - low, 1.0)
+    width = 40
+    position = int((mass_g - low) / span * (width - 1))
