@@ -72,3 +72,7 @@ def draw_ascii(values, mass_g):
     print("    [{:.2f} .. {:.2f}] |{}|".format(low, high, "".join(line)))
 
 
+def handle_frame(frame, args, writer, history):
+    msg_type = frame["type"]
+    payload = frame["payload"]
+
