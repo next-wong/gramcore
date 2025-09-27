@@ -76,3 +76,11 @@ def handle_frame(frame, args, writer, history):
     msg_type = frame["type"]
     payload = frame["payload"]
 
+    if msg_type == codec.MSG_TELEMETRY:
+        info = codec.decode_telemetry(payload)
+        observed = time.time()
+        if not args.quiet:
+            print("[{:8.2f}s] {:>9.3f} g | raw={} flt={} creep={} rate={}Hz | {}".format(
+                observed - args.start_time,
+                info["mass_g"],
+                info["raw"],
