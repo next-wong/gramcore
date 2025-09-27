@@ -84,3 +84,11 @@ def handle_frame(frame, args, writer, history):
                 observed - args.start_time,
                 info["mass_g"],
                 info["raw"],
+                info["filtered"],
+                info["creep"],
+                info["rate_hz"],
+                format_flags(info),
+            ))
+        if writer is not None:
+            write_csv_row(writer, info, observed)
+        if args.ascii:
