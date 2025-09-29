@@ -92,3 +92,11 @@ def handle_frame(frame, args, writer, history):
         if writer is not None:
             write_csv_row(writer, info, observed)
         if args.ascii:
+            history.append(info["mass_g"])
+            draw_ascii(history, info["mass_g"])
+    elif msg_type == codec.MSG_RESPONSE:
+        if len(payload) >= 2:
+            command = payload[0]
+            status = payload[1]
+            label = codec.STATUS_NAMES.get(status, str(status))
+            if command == codec.MSG_CMD_GET_SETTINGS and status == 0:
