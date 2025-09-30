@@ -100,3 +100,11 @@ def handle_frame(frame, args, writer, history):
             status = payload[1]
             label = codec.STATUS_NAMES.get(status, str(status))
             if command == codec.MSG_CMD_GET_SETTINGS and status == 0:
+                try:
+                    settings = codec.decode_settings(payload[2:])
+                    print("Response: get settings OK -> {}".format(settings))
+                    return
+                except ValueError:
+                    pass
+            print("Response: cmd=0x{:02X} status={} ({})".format(command, status, label))
+    elif not args.quiet:
