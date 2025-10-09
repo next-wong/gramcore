@@ -108,3 +108,7 @@ def handle_frame(frame, args, writer, history):
                     pass
             print("Response: cmd=0x{:02X} status={} ({})".format(command, status, label))
     elif not args.quiet:
+        print("Frame: type=0x{:02X} seq={} len={}".format(
+            msg_type, frame["seq"], len(payload)))
+
+
