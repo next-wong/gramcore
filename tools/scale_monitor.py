@@ -112,3 +112,8 @@ def handle_frame(frame, args, writer, history):
             msg_type, frame["seq"], len(payload)))
 
 
+def process_bytes(parser, data, args, writer, history):
+    for frame in parser.feed(data):
+        handle_frame(frame, args, writer, history)
+
+
