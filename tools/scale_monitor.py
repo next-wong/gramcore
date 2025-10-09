@@ -117,3 +117,11 @@ def process_bytes(parser, data, args, writer, history):
         handle_frame(frame, args, writer, history)
 
 
+def run_file(args, csv_writer):
+    parser = codec.FrameParser()
+    history = collections.deque(maxlen=40)
+    with open(args.file, "rb") as handle:
+        while True:
+            chunk = handle.read(256)
+            if not chunk:
+                break
