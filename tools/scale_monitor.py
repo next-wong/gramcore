@@ -125,3 +125,11 @@ def run_file(args, csv_writer):
             chunk = handle.read(256)
             if not chunk:
                 break
+            process_bytes(parser, chunk, args, csv_writer, history)
+
+
+def run_serial(args, csv_writer):
+    port = make_serial_port(args.port, args.baud)
+    parser = codec.FrameParser()
+    history = collections.deque(maxlen=40)
+    try:
