@@ -133,3 +133,11 @@ def run_serial(args, csv_writer):
     parser = codec.FrameParser()
     history = collections.deque(maxlen=40)
     try:
+        if not args.no_start:
+            port.write(codec.cmd_stream(1, True))
+        if args.tare:
+            port.write(codec.cmd_tare(2))
+        deadline = args.start_time + args.duration if args.duration > 0 else None
+        while deadline is None or time.time() < deadline:
+            data = port.read(256)
+            if data:
