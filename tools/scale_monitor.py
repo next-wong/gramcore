@@ -141,3 +141,10 @@ def run_serial(args, csv_writer):
         while deadline is None or time.time() < deadline:
             data = port.read(256)
             if data:
+                process_bytes(parser, data, args, csv_writer, history)
+    except KeyboardInterrupt:
+        print("\nStopped receiving")
+    finally:
+        port.close()
+
+
