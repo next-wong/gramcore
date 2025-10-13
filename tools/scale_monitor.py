@@ -148,3 +148,11 @@ def run_serial(args, csv_writer):
         port.close()
 
 
+def main():
+    parser = argparse.ArgumentParser(description="GramCore scale serial monitor")
+    parser.add_argument("--port", help="Serial device, e.g. COM3 or /dev/ttyUSB0")
+    parser.add_argument("--baud", type=int, default=115200, help="Baud rate, default 115200")
+    parser.add_argument("--file", help="Read from a binary capture file instead of a serial port")
+    parser.add_argument("--csv", help="Also write a CSV file")
+    parser.add_argument("--duration", type=float, default=0.0, help="Seconds to receive from the serial port, 0 means run forever")
+    parser.add_argument("--ascii", action="store_true", help="Print a simple text waveform")
