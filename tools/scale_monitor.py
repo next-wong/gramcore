@@ -156,3 +156,8 @@ def main():
     parser.add_argument("--csv", help="Also write a CSV file")
     parser.add_argument("--duration", type=float, default=0.0, help="Seconds to receive from the serial port, 0 means run forever")
     parser.add_argument("--ascii", action="store_true", help="Print a simple text waveform")
+    parser.add_argument("--tare", action="store_true", help="Send a tare command after connecting")
+    parser.add_argument("--no-start", action="store_true", help="Do not start the data stream automatically after connecting")
+    parser.add_argument("--quiet", action="store_true", help="Only output responses and summary")
+    args = parser.parse_args()
+
