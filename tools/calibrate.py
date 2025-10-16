@@ -27,3 +27,11 @@ def send_calibration(port_name, baud, q16, timeout=1.5):
     except ImportError as exc:
         raise SystemExit("pyserial is required to send to the device: python -m pip install pyserial") from exc
 
+    port = serial.Serial(port_name, baud, timeout=0.05)
+    parser = codec.FrameParser()
+    try:
+        port.write(codec.cmd_set_scale(1, q16))
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            data = port.read(128)
+            if not data:
