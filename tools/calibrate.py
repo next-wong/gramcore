@@ -21,3 +21,9 @@ def compute_scale_q16(raw1, mass1_g, raw2, mass2_g):
     return q16
 
 
+def send_calibration(port_name, baud, q16, timeout=1.5):
+    try:
+        import serial  # type: ignore
+    except ImportError as exc:
+        raise SystemExit("pyserial is required to send to the device: python -m pip install pyserial") from exc
+
