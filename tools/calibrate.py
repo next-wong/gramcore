@@ -43,3 +43,7 @@ def send_calibration(port_name, baud, q16, timeout=1.5):
                     if command == codec.MSG_CMD_SET_SCALE:
                         return status
         return None
+    finally:
+        port.close()
+
+
