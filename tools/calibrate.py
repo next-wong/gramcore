@@ -35,3 +35,11 @@ def send_calibration(port_name, baud, q16, timeout=1.5):
         while time.time() < deadline:
             data = port.read(128)
             if not data:
+                continue
+            for frame in parser.feed(data):
+                if frame["type"] == codec.MSG_RESPONSE and len(frame["payload"]) >= 2:
+                    command = frame["payload"][0]
+                    status = frame["payload"][1]
+                    if command == codec.MSG_CMD_SET_SCALE:
+                        return status
+        return None
