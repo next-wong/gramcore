@@ -47,3 +47,11 @@ def send_calibration(port_name, baud, q16, timeout=1.5):
         port.close()
 
 
+def main():
+    parser = argparse.ArgumentParser(description="Two-point calibration for the GramCore scale")
+    parser.add_argument("--raw1", type=int, required=True, help="Raw ADC value at no load or at the first calibration point")
+    parser.add_argument("--mass1", type=float, required=True, help="Mass at the first calibration point (grams)")
+    parser.add_argument("--raw2", type=int, required=True, help="Raw ADC value at the second calibration point")
+    parser.add_argument("--mass2", type=float, required=True, help="Mass at the second calibration point (grams)")
+    parser.add_argument("--port", help="Optional: serial device to write the computed value directly to the device")
+    parser.add_argument("--baud", type=int, default=115200)
