@@ -55,3 +55,11 @@ def main():
     parser.add_argument("--mass2", type=float, required=True, help="Mass at the second calibration point (grams)")
     parser.add_argument("--port", help="Optional: serial device to write the computed value directly to the device")
     parser.add_argument("--baud", type=int, default=115200)
+    args = parser.parse_args()
+
+    try:
+        q16 = compute_scale_q16(args.raw1, args.mass1, args.raw2, args.mass2)
+    except ValueError as exc:
+        print("Calibration failed: {}".format(exc), file=sys.stderr)
+        return 1
+
