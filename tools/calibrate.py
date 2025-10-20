@@ -63,3 +63,9 @@ def main():
         print("Calibration failed: {}".format(exc), file=sys.stderr)
         return 1
 
+    print("ADC delta : {} counts".format(args.raw2 - args.raw1))
+    print("Mass delta : {:.3f} g".format(args.mass2 - args.mass1))
+    print("Q16 ratio : {}".format(q16))
+    print("Default config : #define GC_DEFAULT_MG_PER_COUNT_Q16 {}u".format(q16))
+    print("Command payload : {}".format(codec.cmd_set_scale(1, q16).hex(" ")))
+
