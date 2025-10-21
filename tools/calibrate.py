@@ -77,3 +77,7 @@ def main():
         label = codec.STATUS_NAMES.get(status, str(status))
         print("Write result : {} ({})".format(label, status))
         if status != 0:
+            return 3
+    return 0
+
+
