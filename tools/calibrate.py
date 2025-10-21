@@ -69,3 +69,11 @@ def main():
     print("Default config : #define GC_DEFAULT_MG_PER_COUNT_Q16 {}u".format(q16))
     print("Command payload : {}".format(codec.cmd_set_scale(1, q16).hex(" ")))
 
+    if args.port:
+        status = send_calibration(args.port, args.baud, q16)
+        if status is None:
+            print("Device did not respond", file=sys.stderr)
+            return 2
+        label = codec.STATUS_NAMES.get(status, str(status))
+        print("Write result : {} ({})".format(label, status))
+        if status != 0:
