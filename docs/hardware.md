@@ -11,3 +11,7 @@ Pins are defined together in `board/board_pins.h`; when changing wiring, only th
 | SCK | PB8 | Push-pull output, idle low |
 | DOUT | PB9 | Floating input, low when conversion is complete |
 
+After initialization, 24 bits of data are read continuously; the 25th clock pulse selects channel A, gain 128 for the next conversion.
+
+### OLED (SSD1306 128x64, I2C)
+
