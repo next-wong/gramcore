@@ -15,3 +15,8 @@ After initialization, 24 bits of data are read continuously; the 25th clock puls
 
 ### OLED (SSD1306 128x64, I2C)
 
+| Signal | CH32V103 Pin | Description |
+| --- | --- | --- |
+| SCL | PA5 | Open-drain output, requires external pull-up |
+| SDA | PA7 | Open-drain output, requires external pull-up |
+
