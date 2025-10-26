@@ -24,3 +24,11 @@ The default 7-bit address is `0x3C`. The driver uses software I2C and does not o
 
 ### 4x4 Matrix Keypad
 
+| Pin | Connection |
+| --- | --- |
+| PB14 | Row 1 |
+| PB13 | Row 2 |
+| PB12 | Row 3 |
+| PB11 | Row 4 |
+| PB15 | Column 1 |
+| PA8 | Column 2 |
