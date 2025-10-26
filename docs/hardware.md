@@ -20,3 +20,7 @@ After initialization, 24 bits of data are read continuously; the 25th clock puls
 | SCL | PA5 | Open-drain output, requires external pull-up |
 | SDA | PA7 | Open-drain output, requires external pull-up |
 
+The default 7-bit address is `0x3C`. The driver uses software I2C and does not occupy the hardware I2C peripheral.
+
+### 4x4 Matrix Keypad
+
