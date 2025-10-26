@@ -32,3 +32,8 @@ The default 7-bit address is `0x3C`. The driver uses software I2C and does not o
 | PB11 | Row 4 |
 | PB15 | Column 1 |
 | PA8 | Column 2 |
+| PA9 | Column 3 |
+| PA10 | Column 4 |
+
+Key layout:
+
