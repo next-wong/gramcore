@@ -23,3 +23,11 @@ Repeat 8 times:
   else: crc = crc << 1
 ```
 
+## Message Types
+
+| Type | Name | Direction | Payload |
+| --- | --- | --- | --- |
+| `0x01` | Zero/tare | Host -> Device | None |
+| `0x02` | Data stream switch | Host -> Device | 1 byte: 0 off, non-zero on |
+| `0x03` | Filter preset | Host -> Device | 1 byte: 0 FAST, 1 NORM, 2 SLOW |
+| `0x05` | Query settings | Host -> Device | None |
