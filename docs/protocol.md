@@ -14,3 +14,12 @@ The physical layer is USART2: PA2 transmits, PA3 receives, default 115200 baud, 
 | 5 | length | payload | Payload data |
 | 5+length | 1 | crc8 | Computed over type, seq, length, payload |
 
+CRC8 uses polynomial `0x07` and initial value `0x00`, computed bit by bit with MSB first:
+
+```text
+crc ^= byte
+Repeat 8 times:
+  if the MSB of crc is 1: crc = (crc << 1) ^ 0x07
+  else: crc = crc << 1
+```
+
