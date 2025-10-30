@@ -35,3 +35,7 @@ Repeat 8 times:
 | `0x80` | Command response | Device -> Host | Byte 0 is the original command type, byte 1 is the status, followed by data |
 | `0x81` | Telemetry data | Device -> Host | Fixed 32 bytes |
 
+Status codes: `0` success, `1` parameter error, `2` storage failure, `3` not ready yet.
+
+## Telemetry Payload (0x81, 32 bytes)
+
