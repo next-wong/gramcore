@@ -31,3 +31,7 @@ Repeat 8 times:
 | `0x02` | Data stream switch | Host -> Device | 1 byte: 0 off, non-zero on |
 | `0x03` | Filter preset | Host -> Device | 1 byte: 0 FAST, 1 NORM, 2 SLOW |
 | `0x05` | Query settings | Host -> Device | None |
+| `0x06` | Set calibration coefficient | Host -> Device | 4-byte Q16 unsigned integer |
+| `0x80` | Command response | Device -> Host | Byte 0 is the original command type, byte 1 is the status, followed by data |
+| `0x81` | Telemetry data | Device -> Host | Fixed 32 bytes |
+
