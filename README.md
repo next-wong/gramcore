@@ -55,3 +55,10 @@ make SDK_ROOT=/path/to/ch32v103_sdk TOOL_PREFIX=riscv-none-embed-
 make SDK_ROOT=/path/to/ch32v103_sdk TOOL_PREFIX=riscv-none-embed- flash
 ```
 
+Notes:
+
+- By default the SDK is looked up at `../ch32v103_sdk`, but it can also be specified via `SDK_ROOT`.
+- The build script automatically looks for `$(SDK_ROOT)/.ld`, `Link.ld`, `link.ld`, or `Core/Link.ld`; if the file name differs, specify it with `LDSCRIPT=/path/to/link.ld`.
+- The Makefile automatically collects `Core/*.c`, `Peripheral/src/*.c`, `Startup/*.S`, `Debug/*.c`, as well as `system_ch32v10x.c` located in `Core/`, `Startup/`, or `User/`.
+- Output artifacts are `build/gramcore.elf`, `build/gramcore.hex`, and `build/gramcore.bin`.
+
