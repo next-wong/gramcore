@@ -39,3 +39,11 @@ Status codes: `0` success, `1` parameter error, `2` storage failure, `3` not rea
 
 ## Telemetry Payload (0x81, 32 bytes)
 
+| Offset | Type | Field |
+| --- | --- | --- |
+| 0 | u8 | Flags: bit0 stable, bit1 auto-zero, bit2 user tare, bit3 display hold, bit4 sensor fault, bit5 warm-up complete |
+| 1 | u8 | Current filter preset |
+| 2 | i32 | Weight, in milligrams |
+| 6 | i32 | Raw ADC value |
+| 10 | i32 | Filtered raw counts |
+| 14 | i32 | Creep compensation amount |
