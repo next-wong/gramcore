@@ -62,3 +62,11 @@ Notes:
 - The Makefile automatically collects `Core/*.c`, `Peripheral/src/*.c`, `Startup/*.S`, `Debug/*.c`, as well as `system_ch32v10x.c` located in `Core/`, `Startup/`, or `User/`.
 - Output artifacts are `build/gramcore.elf`, `build/gramcore.hex`, and `build/gramcore.bin`.
 
+## Operating Instructions
+
+| Key | Function |
+| --- | --- |
+| `CLR` | Zero/tare, takes the current weight as the new zero point |
+| `MODE` | Switch page: weight -> waveform -> diagnostics |
+| `OK` | Freeze/resume the displayed value (internal sampling continues) |
+| `+/-` | Switch filter preset: FAST / NORM / SLOW, and write to Flash |
