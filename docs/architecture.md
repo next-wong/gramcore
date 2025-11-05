@@ -10,3 +10,8 @@ app/        application flow, key actions, power policy
   ├── measure/    filtering, creep, zero tracking, history, and measurement engine
   ├── link/       protocol encoding/decoding, serial link
   ├── config/     parameter structures and Flash access
+  ├── drivers/    ADC, OLED, keypad
+  └── platform/   GPIO, timebase, software I2C, serial, Flash writing
+board/      board-level pins and initialization
+```
+
