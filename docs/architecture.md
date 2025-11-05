@@ -15,3 +15,11 @@ app/        application flow, key actions, power policy
 board/      board-level pins and initialization
 ```
 
+## Startup Sequence
+
+1. `main()` sets the interrupt priority grouping, then calls `board_init()` to enable peripheral clocks, hold power, and configure the status LED and power key.
+2. `timebase_init()` calls the SDK delay initialization and configures TIM2 to generate a 1ms interrupt.
+3. `scale_app_init()`:
+   - Reads parameters from Flash; if validation fails, uses defaults and writes them back;
+   - Initializes the measurement engine, HX711 driver, OLED, UI, keypad, and USART2;
+   - Registers link command callbacks;
