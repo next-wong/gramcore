@@ -23,3 +23,8 @@ board/      board-level pins and initialization
    - Reads parameters from Flash; if validation fails, uses defaults and writes them back;
    - Initializes the measurement engine, HX711 driver, OLED, UI, keypad, and USART2;
    - Registers link command callbacks;
+   - Initializes power management and the periodic timers.
+4. The main loop continuously calls `scale_app_step()`, using cooperative scheduling with no blocking delays.
+
+## Main Loop Scheduling
+
