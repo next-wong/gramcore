@@ -28,3 +28,11 @@ board/      board-level pins and initialization
 
 ## Main Loop Scheduling
 
+Each iteration performs the following in order:
+
+1. Checks whether the HX711 DOUT is pulled low; if ready, reads one 24-bit raw value and feeds it to the measurement engine.
+2. Scans the matrix keypad every 10ms and handles newly pressed keys.
+3. Processes command frames received over the serial port and sends responses.
+4. Checks sensor health every 200ms, flagging `sensor_bad` on timeout.
+5. If the data stream is enabled and 100ms has elapsed, sends one telemetry frame.
+6. Redraws the OLED when the interface dirty flag is set or the 120ms refresh period has elapsed.
