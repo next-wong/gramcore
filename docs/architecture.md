@@ -41,3 +41,11 @@ Each iteration performs the following in order:
 
 ## Measurement Pipeline
 
+```text
+Raw ADC (raw)
+  └─ creep model feed + correction
+       └─ corrected value (corrected = raw + delta)
+            └─ median filter (3 points)
+                 └─ adaptive exponential smoothing
+                      └─ zero tracking
+                           ├─ subtract zero -> gross_raw
