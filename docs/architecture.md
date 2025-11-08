@@ -36,3 +36,8 @@ Each iteration performs the following in order:
 4. Checks sensor health every 200ms, flagging `sensor_bad` on timeout.
 5. If the data stream is enabled and 100ms has elapsed, sends one telemetry frame.
 6. Redraws the OLED when the interface dirty flag is set or the 120ms refresh period has elapsed.
+7. Toggles the status LED every 500ms.
+8. Checks for a long press of the power key and the auto power-off condition; if satisfied, cuts the power latch and stays in an infinite loop.
+
+## Measurement Pipeline
+
