@@ -49,3 +49,7 @@ Raw ADC (raw)
                  └─ adaptive exponential smoothing
                       └─ zero tracking
                            ├─ subtract zero -> gross_raw
+                           └─ calibration conversion -> mass_mg
+                                └─ history buffer -> waveform page / telemetry
+```
+
