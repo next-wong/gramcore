@@ -53,3 +53,10 @@ Raw ADC (raw)
                                 └─ history buffer -> waveform page / telemetry
 ```
 
+### Median + Adaptive Exponential Smoothing
+
+- Takes the median of the last 3 inputs first to suppress single-point spikes.
+- The smoothing factor is determined by the filter preset: FAST=1/2, NORM=1/8, SLOW=1/32 (Q16 fixed point).
+- When the deviation between the input and the smoothed value exceeds `GC_FILTER_JUMP_COUNTS`, it temporarily switches to a larger factor (1/4) to improve loading/unloading response speed, while clearing the stability counter.
+- After a number of consecutive deviations smaller than `GC_FILTER_STABLE_TOL_COUNTS`, `stable=true` is determined.
+
