@@ -66,3 +66,9 @@ Raw ADC (raw)
 - The compensation amount is `delta = (raw - lag1) * k1 + (raw - lag2) * k2`, both using 64-bit intermediate results to avoid overflow.
 - The parameters are stored in Flash, can be modified via `config/defaults.h`, or adjusted through calibration-related commands.
 
+### Zero Tracking
+
+- On zeroing, the current smoothed raw value is recorded as `zero_offset` and `user_tare` is set.
+- When unloaded and stable, if the gross raw value is within `GC_ZERO_TRACK_BAND_COUNTS`, after holding for a certain number of consecutive times it slowly approaches the current value at a rate of 1/64, thereby absorbing zero drift.
+- When the load exceeds the band or the reading becomes unstable, tracking stops immediately and the counter is cleared.
+
