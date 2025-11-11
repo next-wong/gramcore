@@ -60,3 +60,9 @@ Raw ADC (raw)
 - When the deviation between the input and the smoothed value exceeds `GC_FILTER_JUMP_COUNTS`, it temporarily switches to a larger factor (1/4) to improve loading/unloading response speed, while clearing the stability counter.
 - After a number of consecutive deviations smaller than `GC_FILTER_STABLE_TOL_COUNTS`, `stable=true` is determined.
 
+### Creep Model
+
+- Maintains two lag states `lag1` and `lag2` with different time constants, tracking the raw value with Q16 coefficients.
+- The compensation amount is `delta = (raw - lag1) * k1 + (raw - lag2) * k2`, both using 64-bit intermediate results to avoid overflow.
+- The parameters are stored in Flash, can be modified via `config/defaults.h`, or adjusted through calibration-related commands.
+
