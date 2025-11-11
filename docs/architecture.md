@@ -72,3 +72,7 @@ Raw ADC (raw)
 - When unloaded and stable, if the gross raw value is within `GC_ZERO_TRACK_BAND_COUNTS`, after holding for a certain number of consecutive times it slowly approaches the current value at a rate of 1/64, thereby absorbing zero drift.
 - When the load exceeds the band or the reading becomes unstable, tracking stops immediately and the counter is cleared.
 
+## Parameter Storage
+
+`ScaleSettings` is defined in `config/settings.h` and stored at internal Flash address `0x0800FC00`:
+
