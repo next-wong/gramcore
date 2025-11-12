@@ -83,3 +83,7 @@ Raw ADC (raw)
 - Filter preset and data stream switch
 - CRC32 of the front part of the structure
 
+When saving, it first unlocks Flash, erases the parameter page, writes word by word, and then locks. When reading, if any of magic/version/length/range or CRC fails, it falls back to the default parameters.
+
+## Interface State
+
