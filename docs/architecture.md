@@ -87,3 +87,7 @@ When saving, it first unlocks Flash, erases the parameter page, writes word by w
 
 ## Interface State
 
+`GcUiState` holds the current page, hold flag, frozen snapshot, and canvas. The weight page displays large digits and status labels; the waveform page automatically scales and draws a polyline from the 128 points in the history buffer and marks the zero line with a dashed line; the diagnostics page displays raw value, filtered value, zero, creep amount, sample rate, sample count, calibration coefficient, and uptime.
+
+## Extension Points
+
