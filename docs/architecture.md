@@ -76,3 +76,10 @@ Raw ADC (raw)
 
 `ScaleSettings` is defined in `config/settings.h` and stored at internal Flash address `0x0800FC00`:
 
+- Magic number `0x47435331` (`GCS1`)
+- Version number and structure length
+- `mg_per_count_q16` calibration coefficient
+- 4 creep parameters (Q16)
+- Filter preset and data stream switch
+- CRC32 of the front part of the structure
+
