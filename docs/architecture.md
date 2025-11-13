@@ -91,3 +91,7 @@ When saving, it first unlocks Flash, erases the parameter page, writes word by w
 
 ## Extension Points
 
+- New sensor: implement a driver with the same interface as `loadcell.h` and replace `drivers/loadcell.c`.
+- New page: add a page drawing function in `display/` and register it in `ui.c` and `GcPage`.
+- New link command: add a message type in `link/protocol.h`, dispatch it in `serial_link.c`, and add the callback in `scale_app.c`.
+- New filtering strategy: replace `measure/filters.c`; the measurement engine does not need to know the internal implementation.
