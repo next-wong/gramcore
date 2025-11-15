@@ -9,3 +9,7 @@ The default parameters are defined in `config/defaults.h` and include:
 - The smoothing factors and jump thresholds of the three filter presets;
 - Zero tracking band, hold count, auto power-off time, etc.
 
+On first startup or when Flash parameter validation fails, the firmware writes the default parameters to internal Flash.
+
+## Two-Point Calibration
+
