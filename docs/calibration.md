@@ -2,3 +2,10 @@
 
 ## Default Parameters
 
+The default parameters are defined in `config/defaults.h` and include:
+
+- `GC_DEFAULT_MG_PER_COUNT_Q16`: milligrams per 1 ADC count, Q16 fixed point;
+- The creep model's k1/k2 and two tracking coefficients;
+- The smoothing factors and jump thresholds of the three filter presets;
+- Zero tracking band, hold count, auto power-off time, etc.
+
