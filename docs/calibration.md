@@ -13,3 +13,10 @@ On first startup or when Flash parameter validation fails, the firmware writes t
 
 ## Two-Point Calibration
 
+Prepare two known mass points, for example no load (0 g) and a 100 g weight:
+
+1. Power on the scale and wait for the display warm-up to complete (`INIT` disappears, the top shows `STABLE`).
+2. Use the host computer or the interface diagnostics page to record the raw ADC value `raw1` at no load.
+3. Place the weight, wait for it to stabilize, and record `raw2`.
+4. Run the calibration script:
+
