@@ -24,3 +24,7 @@ Prepare two known mass points, for example no load (0 g) and a 100 g weight:
 python3 tools/calibrate.py --raw1 84210 --mass1 0 --raw2 253010 --mass2 100
 ```
 
+The script outputs the value of `GC_DEFAULT_MG_PER_COUNT_Q16` and a command frame. If `--port /dev/ttyUSB0` is added, the script directly sends the `0x06` command to write the new coefficient into the device Flash.
+
+5. If only the source-code default value is modified, edit `GC_DEFAULT_MG_PER_COUNT_Q16` in `config/defaults.h`, clear the parameter page or trigger one parameter write, then recompile and flash.
+
