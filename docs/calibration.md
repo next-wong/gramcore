@@ -28,3 +28,10 @@ The script outputs the value of `GC_DEFAULT_MG_PER_COUNT_Q16` and a command fram
 
 5. If only the source-code default value is modified, edit `GC_DEFAULT_MG_PER_COUNT_Q16` in `config/defaults.h`, clear the parameter page or trigger one parameter write, then recompile and flash.
 
+Calculation relationship:
+
+```text
+Mass difference (mg) = (mass2_g - mass1_g) * 1000
+Q16 coefficient     = mass difference (mg) * 65536 / (raw2 - raw1)
+```
+
