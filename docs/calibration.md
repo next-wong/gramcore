@@ -20,3 +20,7 @@ Prepare two known mass points, for example no load (0 g) and a 100 g weight:
 3. Place the weight, wait for it to stabilize, and record `raw2`.
 4. Run the calibration script:
 
+```sh
+python3 tools/calibrate.py --raw1 84210 --mass1 0 --raw2 253010 --mass2 100
+```
+
