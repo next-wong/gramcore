@@ -35,3 +35,7 @@ Mass difference (mg) = (mass2_g - mass1_g) * 1000
 Q16 coefficient     = mass difference (mg) * 65536 / (raw2 - raw1)
 ```
 
+The reasonable range is limited to `[1000, 2000000]`, corresponding to about 0.015 ~ 30 mg/count. If it is out of range, check whether the two weighing points are accurate and whether the sensor polarity is reversed.
+
+## Filter Presets and Response Speed
+
