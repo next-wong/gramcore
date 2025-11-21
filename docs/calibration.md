@@ -39,3 +39,9 @@ The reasonable range is limited to `[1000, 2000000]`, corresponding to about 0.0
 
 ## Filter Presets and Response Speed
 
+Pressing `+/-` on the keypad cycles through the three presets; the bottom-left corner of the interface shows `FLT:FAST`, `FLT:NORM`, or `FLT:SLOW`:
+
+- FAST: smoothing factor 1/2, suitable for quickly viewing changes, with a larger reading fluctuation;
+- NORM: smoothing factor 1/8, the default balanced setting;
+- SLOW: smoothing factor 1/32, suitable for static weighing, stable but slower to respond.
+
