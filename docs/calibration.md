@@ -45,3 +45,7 @@ Pressing `+/-` on the keypad cycles through the three presets; the bottom-left c
 - NORM: smoothing factor 1/8, the default balanced setting;
 - SLOW: smoothing factor 1/32, suitable for static weighing, stable but slower to respond.
 
+Regardless of which preset is selected, when a large change is detected the fast factor of 1/4 is temporarily applied, and it automatically reverts after the change ends.
+
+## Zeroing and Zero Tracking
+
