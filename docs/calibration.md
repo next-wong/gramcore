@@ -49,3 +49,7 @@ Regardless of which preset is selected, when a large change is detected the fast
 
 ## Zeroing and Zero Tracking
 
+- Pressing `CLR` sets the current smoothed value as the new zero point; the top-left corner of the interface shows `TARE`.
+- When unloaded and stable, if the gross raw counts are within the zero tracking band, the firmware slowly moves the zero toward the current value, and the status line shows `AUTO ZERO`.
+- When an object is placed on the scale or the reading fluctuates sharply, tracking stops automatically, so real weight is not mistaken for zero drift.
+
