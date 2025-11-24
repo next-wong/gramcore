@@ -53,3 +53,7 @@ Regardless of which preset is selected, when a large change is detected the fast
 - When unloaded and stable, if the gross raw counts are within the zero tracking band, the firmware slowly moves the zero toward the current value, and the status line shows `AUTO ZERO`.
 - When an object is placed on the scale or the reading fluctuates sharply, tracking stops automatically, so real weight is not mistaken for zero drift.
 
+## Display Hold
+
+Press `OK` to freeze the current display for easy reading; press again to resume. During the hold, sampling, telemetry, and zero tracking continue to work, and the top-right corner of the interface shows `HOLD`.
+
