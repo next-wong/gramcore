@@ -57,3 +57,7 @@ Regardless of which preset is selected, when a large change is detected the fast
 
 Press `OK` to freeze the current display for easy reading; press again to resume. During the hold, sampling, telemetry, and zero tracking continue to work, and the top-right corner of the interface shows `HOLD`.
 
+## Page Switching
+
+Press `MODE` to cycle through the three pages:
+
