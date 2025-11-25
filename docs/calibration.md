@@ -61,3 +61,7 @@ Press `OK` to freeze the current display for easy reading; press again to resume
 
 Press `MODE` to cycle through the three pages:
 
+1. Weight page: large digits, unit, stable/tare/hold/auto-zero status, filter preset, and link status.
+2. Waveform page: an auto-scaled polyline of the most recent 128 weight samples, with zero marked by a dashed line when in range, and the current value and range minimum/maximum shown at the bottom.
+3. Diagnostics page: raw value, filtered value, zero, creep amount, sample rate, sample count, calibration coefficient, uptime, and link status.
+
