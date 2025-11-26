@@ -65,3 +65,9 @@ Press `MODE` to cycle through the three pages:
 2. Waveform page: an auto-scaled polyline of the most recent 128 weight samples, with zero marked by a dashed line when in range, and the current value and range minimum/maximum shown at the bottom.
 3. Diagnostics page: raw value, filtered value, zero, creep amount, sample rate, sample count, calibration coefficient, uptime, and link status.
 
+## Data Stream Switch
+
+- Pressing `SET` toggles the data stream locally; the bottom of the interface shows `LINK:ON` or `LINK:OFF`.
+- The host computer can also send the `0x02` command to toggle the data stream, or send `0x05` to query the current parameters.
+- When the data stream is enabled, the device sends one 32-byte telemetry frame every 100ms.
+
