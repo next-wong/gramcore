@@ -79,3 +79,5 @@ Press `MODE` to cycle through the three pages:
 | Keeps showing `INIT` / `WARMING UP` | Sampling has not reached the warm-up count; check whether DOUT stays high or the wiring is wrong |
 | Reading is negative or decreases with load | Sensor A+/A- polarity is reversed, or the two calibration points are in the wrong order |
 | Parameters revert to defaults after reboot | Check whether the Flash parameter address `0x0800FC00` is occupied by the program, or whether write protection is enabled |
+| No serial data | Confirm PA2/PA3 are cross-connected to the USB-to-serial module with a common ground; the host must first send the data stream enable command |
+| SWD debugging unavailable | At startup the firmware uses PA14 as the power latch pin and releases the SWD multiplexing; temporarily modify `board/board.c` for debugging |
