@@ -71,3 +71,11 @@ Press `MODE` to cycle through the three pages:
 - The host computer can also send the `0x02` command to toggle the data stream, or send `0x05` to query the current parameters.
 - When the data stream is enabled, the device sends one 32-byte telemetry frame every 100ms.
 
+## Troubleshooting
+
+| Symptom | What to Check |
+| --- | --- |
+| Top shows `NOADC`, weight is `ERROR` | Check the HX711 SCK/DOUT wiring, power supply, and whether the sensor is ready |
+| Keeps showing `INIT` / `WARMING UP` | Sampling has not reached the warm-up count; check whether DOUT stays high or the wiring is wrong |
+| Reading is negative or decreases with load | Sensor A+/A- polarity is reversed, or the two calibration points are in the wrong order |
+| Parameters revert to defaults after reboot | Check whether the Flash parameter address `0x0800FC00` is occupied by the program, or whether write protection is enabled |
