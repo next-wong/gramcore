@@ -37,3 +37,10 @@ The default 7-bit address is `0x3C`. The driver uses software I2C and does not o
 
 Key layout:
 
+```text
+1    2    3    SET
+4    5    6    MODE
+7    8    9    OK
++/-  0    .    CLR
+```
+
