@@ -44,3 +44,7 @@ Key layout:
 +/-  0    .    CLR
 ```
 
+Row lines are configured as open-drain outputs and scanned by pulling each row low in turn; column lines are configured as pull-up inputs, and a detected low level indicates that the key at that intersection is pressed.
+
+### PC Link (USART2)
+
