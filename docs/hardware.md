@@ -54,3 +54,7 @@ Row lines are configured as open-drain outputs and scanned by pulling each row l
 | RX | PA3 | Connect to module TX |
 | GND | GND | Common ground |
 
+Default 115200 baud, 8 data bits, 1 stop bit, no parity. Do not connect 5V logic directly to MCU pins; the module must use 3.3V logic levels.
+
+### Power and Status
+
