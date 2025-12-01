@@ -48,3 +48,9 @@ Row lines are configured as open-drain outputs and scanned by pulling each row l
 
 ### PC Link (USART2)
 
+| Signal | CH32V103 Pin | Connection to USB-to-Serial Module |
+| --- | --- | --- |
+| TX | PA2 | Connect to module RX |
+| RX | PA3 | Connect to module TX |
+| GND | GND | Common ground |
+
