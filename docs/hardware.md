@@ -65,3 +65,7 @@ Default 115200 baud, 8 data bits, 1 stop bit, no parity. Do not connect 5V logic
 | Power latch B | PB7 | Push-pull output, high holds power |
 | Status LED | PC13 | Push-pull output, toggles every 500ms |
 
+Note: PA14 is also the SWD debug pin. `board_init()` calls `GPIO_PinRemapConfig(GPIO_Remap_SWJ_Disable, ENABLE)` to release this pin for the power latch, so SWD debugging is unavailable after the firmware starts. For in-circuit debugging, temporarily comment out that line and rewire the power hold pin.
+
+## Power Management Behavior
+
