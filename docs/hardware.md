@@ -58,3 +58,10 @@ Default 115200 baud, 8 data bits, 1 stop bit, no parity. Do not connect 5V logic
 
 ### Power and Status
 
+| Signal | Pin | Description |
+| --- | --- | --- |
+| Power key | PA0 | Pull-down input, high when pressed; long press of about 1.5 seconds powers off |
+| Power latch A | PA14 | Push-pull output, high holds power |
+| Power latch B | PB7 | Push-pull output, high holds power |
+| Status LED | PC13 | Push-pull output, toggles every 500ms |
+
