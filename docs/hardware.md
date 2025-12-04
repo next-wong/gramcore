@@ -69,3 +69,8 @@ Note: PA14 is also the SWD debug pin. `board_init()` calls `GPIO_PinRemapConfig(
 
 ## Power Management Behavior
 
+- After power-on, `board_init()` immediately drives PA14 and PB7 high to maintain battery power.
+- On shutdown, `board_power_cut()` drives both hold pins low and turns off the status LED.
+- The auto power-off time is 300 seconds, triggered when there is no key activity or link command read/write.
+- The power key must be held continuously for about 1.5 seconds to power off, to avoid accidental presses.
+
