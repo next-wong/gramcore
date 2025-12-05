@@ -74,3 +74,8 @@ Note: PA14 is also the SWD debug pin. `board_init()` calls `GPIO_PinRemapConfig(
 - The auto power-off time is 300 seconds, triggered when there is no key activity or link command read/write.
 - The power key must be held continuously for about 1.5 seconds to power off, to avoid accidental presses.
 
+## Sensor Notes
+
+- The HX711 requires some settling time after power-on or recovery from power loss; the firmware discards a number of samples (`GC_WARMUP_SAMPLES`) before displaying normally.
+- If the reading remains unchanged for a long time or times out, the interface shows `NOADC`, and the telemetry flag bit carries `sensor_bad`.
+- For the four-wire load cell connection (E+, E-, A+, A-), follow the instructions of the module you selected; this project does not cover analog front-end hardware design.
