@@ -47,3 +47,8 @@ Status codes: `0` success, `1` parameter error, `2` storage failure, `3` not rea
 | 6 | i32 | Raw ADC value |
 | 10 | i32 | Filtered raw counts |
 | 14 | i32 | Creep compensation amount |
+| 18 | i32 | Gross raw counts after zero subtraction |
+| 22 | i32 | Current zero offset |
+| 26 | u16 | Estimated sample rate (Hz) |
+| 28 | u32 | Number of samples processed |
+
