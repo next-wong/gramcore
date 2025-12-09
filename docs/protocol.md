@@ -52,3 +52,7 @@ Status codes: `0` success, `1` parameter error, `2` storage failure, `3` not rea
 | 26 | u16 | Estimated sample rate (Hz) |
 | 28 | u32 | Number of samples processed |
 
+All multi-byte integers are little-endian.
+
+## Settings Query Response (response data for 0x05)
+
