@@ -56,3 +56,11 @@ All multi-byte integers are little-endian.
 
 ## Settings Query Response (response data for 0x05)
 
+The first two bytes of the response payload are `0x05` and the status code, followed by 22 bytes of settings content:
+
+| Offset | Type | Field |
+| --- | --- | --- |
+| 0 | u32 | `mg_per_count_q16` |
+| 4 | u32 | Creep coefficient k1 (Q16) |
+| 8 | u32 | Creep coefficient k2 (Q16) |
+| 12 | u32 | Creep tracking coefficient alpha1 (Q16) |
