@@ -72,3 +72,7 @@ The first two bytes of the response payload are `0x05` and the status code, foll
 
 Enable data stream (sequence 1):
 
+```text
+A5 5A 02 01 01 01 <crc8>
+```
+
