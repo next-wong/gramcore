@@ -68,3 +68,7 @@ The first two bytes of the response payload are `0x05` and the status code, foll
 | 20 | u8 | Filter preset |
 | 21 | u8 | Data stream switch |
 
+## Examples
+
+Enable data stream (sequence 1):
+
