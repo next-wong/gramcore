@@ -88,3 +88,4 @@ Set calibration coefficient to 38826 (Q16, sequence 1):
 A5 5A 06 01 04 AA 97 00 00 <crc8>
 ```
 
+The host-side tool `tools/packet_codec.py` provides frame encoding, parsing, and telemetry field decoding; both `tools/scale_monitor.py` and `tools/calibrate.py` are built on this module.
