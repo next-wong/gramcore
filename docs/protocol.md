@@ -82,3 +82,9 @@ Query settings (sequence 1):
 A5 5A 05 01 00 <crc8>
 ```
 
+Set calibration coefficient to 38826 (Q16, sequence 1):
+
+```text
+A5 5A 06 01 04 AA 97 00 00 <crc8>
+```
+
