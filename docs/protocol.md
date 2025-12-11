@@ -76,3 +76,9 @@ Enable data stream (sequence 1):
 A5 5A 02 01 01 01 <crc8>
 ```
 
+Query settings (sequence 1):
+
+```text
+A5 5A 05 01 00 <crc8>
+```
+
