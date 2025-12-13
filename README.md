@@ -79,3 +79,7 @@ Top status indicators on the interface: `NET` normal weighing, `TARE` tared, `IN
 
 The tools only depend on the Python standard library; the real-time serial mode requires `pyserial`.
 
+```sh
+# Real-time monitoring with optional CSV and ASCII waveform output
+python3 tools/scale_monitor.py --port /dev/ttyUSB0 --baud 115200 --csv weight.csv --ascii
+
