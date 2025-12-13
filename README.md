@@ -70,3 +70,8 @@ Notes:
 | `MODE` | Switch page: weight -> waveform -> diagnostics |
 | `OK` | Freeze/resume the displayed value (internal sampling continues) |
 | `+/-` | Switch filter preset: FAST / NORM / SLOW, and write to Flash |
+| `SET` | Enable/disable the PC data stream (the interface shows LINK:ON/OFF) |
+| Numeric keys `0-9`, `.` | Reserved for a future calibration menu, currently inactive |
+
+Top status indicators on the interface: `NET` normal weighing, `TARE` tared, `INIT` warming up, `STABLE` stable, `MOVE` changing, `HOLD` display frozen, `NOADC` sensor timeout.
+
