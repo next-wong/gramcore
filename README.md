@@ -75,3 +75,7 @@ Notes:
 
 Top status indicators on the interface: `NET` normal weighing, `TARE` tared, `INIT` warming up, `STABLE` stable, `MOVE` changing, `HOLD` display frozen, `NOADC` sensor timeout.
 
+## PC-Side Tools
+
+The tools only depend on the Python standard library; the real-time serial mode requires `pyserial`.
+
