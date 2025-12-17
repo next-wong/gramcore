@@ -83,3 +83,10 @@ The tools only depend on the Python standard library; the real-time serial mode 
 # Real-time monitoring with optional CSV and ASCII waveform output
 python3 tools/scale_monitor.py --port /dev/ttyUSB0 --baud 115200 --csv weight.csv --ascii
 
+# Parse an existing binary capture
+python3 tools/scale_monitor.py --file capture.bin
+
+# Compute calibration coefficients with the two-point method and optionally write them to the device
+python3 tools/calibrate.py --raw1 84210 --mass1 0 --raw2 253010 --mass2 100 --port /dev/ttyUSB0
+```
+
