@@ -90,3 +90,7 @@ python3 tools/scale_monitor.py --file capture.bin
 python3 tools/calibrate.py --raw1 84210 --mass1 0 --raw2 253010 --mass2 100 --port /dev/ttyUSB0
 ```
 
+For the protocol frame format, field offsets, and command definitions, see `docs/protocol.md`; for calibration steps, see `docs/calibration.md`.
+
+## Current Limitations
+
