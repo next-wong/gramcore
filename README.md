@@ -94,3 +94,8 @@ For the protocol frame format, field offsets, and command definitions, see `docs
 
 ## Current Limitations
 
+- The weighing driver is implemented according to the HX711 two-wire timing and does not include CS1237-specific register configuration.
+- The PC link uses the USART2 binary protocol and can connect to a PC via a USB-to-serial module; the chip's built-in USB device stack is not integrated.
+- Calibration is done via the PC tool or by modifying `config/defaults.h`; the keypad numeric calibration menu is not yet implemented.
+- Features such as temperature compensation, air buoyancy correction, piece counting, multiple units, and battery level display are not implemented.
+- To use PA14 as the power latch pin, the SWD debug multiplexing is disabled after startup; debugging requires temporarily adjusting `board/board.c`.
