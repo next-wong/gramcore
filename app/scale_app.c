@@ -165,3 +165,11 @@ void scale_app_step(void) {
     engine_check_health(&g_engine, now);
   }
 
+#if GC_FEATURE_TELEMETRY
+  if (g_settings.stream_enabled != 0u &&
+      (now - g_last_telemetry_ms) >= GC_TELEMETRY_INTERVAL_MS) {
+    g_last_telemetry_ms = now;
+    link_send_telemetry(engine_measurement(&g_engine), &g_settings, g_ui.hold);
+  }
+#endif
+
