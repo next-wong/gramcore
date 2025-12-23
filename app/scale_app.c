@@ -173,3 +173,9 @@ void scale_app_step(void) {
   }
 #endif
 
+  if (g_ui.dirty || (now - g_last_ui_render_ms) >= GC_UI_REFRESH_INTERVAL_MS) {
+    g_last_ui_render_ms = now;
+    ui_render(&g_ui, engine_measurement(&g_engine), engine_history(&g_engine),
+              &g_settings, g_settings.stream_enabled != 0u, now);
+  }
+
