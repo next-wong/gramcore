@@ -185,3 +185,9 @@ void scale_app_step(void) {
     board_status_led_set(g_led_on);
   }
 
+  if (power_manager_should_shutdown(now)) {
+    board_power_cut();
+    for (;;) {
+    }
+  }
+}
