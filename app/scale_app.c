@@ -179,3 +179,9 @@ void scale_app_step(void) {
               &g_settings, g_settings.stream_enabled != 0u, now);
   }
 
+  if ((now - g_last_led_ms) >= GC_LED_BLINK_INTERVAL_MS) {
+    g_last_led_ms = now;
+    g_led_on = !g_led_on;
+    board_status_led_set(g_led_on);
+  }
+
