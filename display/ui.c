@@ -52,3 +52,11 @@ void ui_render(GcUiState* ui, const GcMeasurement* live,
     return;
   }
 
+  const GcMeasurement* shown = ui->hold ? &ui->frozen : live;
+  gfx_clear(&ui->canvas);
+
+  switch (ui->page) {
+    case GC_PAGE_WAVE:
+      page_draw_wave(&ui->canvas, shown, history, ui->hold,
+                     (uint8_t)ui->page);
+      break;
