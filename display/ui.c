@@ -68,3 +68,8 @@ void ui_render(GcUiState* ui, const GcMeasurement* live,
       page_draw_weight(&ui->canvas, shown, settings, link_streaming, ui->hold,
                        (uint8_t)ui->page);
       break;
+  }
+
+  gfx_present(&ui->canvas);
+  ui->dirty = false;
+}
