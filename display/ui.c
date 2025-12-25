@@ -60,3 +60,11 @@ void ui_render(GcUiState* ui, const GcMeasurement* live,
       page_draw_wave(&ui->canvas, shown, history, ui->hold,
                      (uint8_t)ui->page);
       break;
+    case GC_PAGE_INFO:
+      page_draw_info(&ui->canvas, shown, settings, link_streaming, now_ms);
+      break;
+    case GC_PAGE_WEIGHT:
+    default:
+      page_draw_weight(&ui->canvas, shown, settings, link_streaming, ui->hold,
+                       (uint8_t)ui->page);
+      break;
