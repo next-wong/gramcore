@@ -144,3 +144,6 @@ const GcMeasurement* engine_measurement(const GcWeightEngine* engine) {
   return engine == NULL ? NULL : &engine->state;
 }
 
+const GcHistory* engine_history(const GcWeightEngine* engine) {
+  return engine == NULL ? NULL : &engine->history;
+}
