@@ -104,3 +104,4 @@ int32_t filter_push(GcFilter* filter, int32_t sample, bool* out_stable) {
     *out_stable = filter->stable;
   }
   return filter->smoothed;
+}
