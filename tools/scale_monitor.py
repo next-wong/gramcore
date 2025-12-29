@@ -169,3 +169,10 @@ def main():
     csv_writer = None
     if args.csv:
         csv_file = open(args.csv, "w", newline="", encoding="utf-8")
+        csv_writer = csv.writer(csv_file)
+        csv_writer.writerow([
+            "host_time", "mass_mg", "mass_g", "raw", "filtered", "creep",
+            "gross", "zero", "rate_hz", "sample_count", "stable", "auto_zero",
+            "user_tare", "hold", "sensor_bad", "profile",
+        ])
+
