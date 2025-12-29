@@ -161,3 +161,11 @@ def main():
     parser.add_argument("--quiet", action="store_true", help="Only output responses and summary")
     args = parser.parse_args()
 
+    if not args.port and not args.file:
+        parser.error("--port or --file is required")
+
+    args.start_time = time.time()
+    csv_file = None
+    csv_writer = None
+    if args.csv:
+        csv_file = open(args.csv, "w", newline="", encoding="utf-8")
