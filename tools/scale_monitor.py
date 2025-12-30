@@ -176,3 +176,11 @@ def main():
             "user_tare", "hold", "sensor_bad", "profile",
         ])
 
+    try:
+        if args.file:
+            run_file(args, csv_writer)
+        else:
+            run_serial(args, csv_writer)
+    finally:
+        if csv_file is not None:
+            csv_file.close()
