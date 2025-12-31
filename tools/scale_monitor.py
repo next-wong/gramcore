@@ -184,3 +184,8 @@ def main():
     finally:
         if csv_file is not None:
             csv_file.close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
